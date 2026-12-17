@@ -28,7 +28,10 @@ export const viewport: Viewport = {
 const NAV_ITEMS = [
   ...TOPIC_NAV,
   { id: "tags", label: "Tags", href: "/tags" },
-  { id: "study", label: "오늘 할 일", href: "/study" },
+  { id: "study", label: "학습", href: "/study", children: [
+    { id: "today-study", label: "오늘 할 일", href: "/study" },
+    { id: "advanced-study", label: "심화 학습", href: "/advanced-study" },
+  ] },
   { id: "roadmap", label: "로드맵", href: "/roadmap", children: COURSE_NAV },
   { id: "quiz", label: "퀴즈", href: "/quiz" },
   { id: "bookmarks", label: "즐겨찾기", href: "/bookmarks" },

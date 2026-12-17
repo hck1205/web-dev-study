@@ -1,0 +1,234 @@
+[
+  {
+    "id": "algorithm-patterns",
+    "date": "2026-12-17",
+    "category": "알고리즘",
+    "title": "자료구조 선택과 문제 풀이 패턴",
+    "summary": "입력 규모와 연산 빈도에서 자료구조를 고르고, 시간·공간 복잡도를 설명한다.",
+    "weeks": "1–2주",
+    "tasks": [
+      "해시맵, 이분 탐색, 슬라이딩 윈도우, 트리·그래프 순회 문제를 각각 직접 풀기",
+      "정답을 모른 상태에서 30분 안에 풀이와 테스트 작성",
+      "빈 입력, 중복, 큰 입력에 대한 복잡도와 반례 설명"
+    ],
+    "deliverable": "TypeScript 풀이 12개와 복잡도·반례 노트",
+    "links": [
+      {
+        "slug": "ds-hash-map",
+        "label": "해시맵"
+      },
+      {
+        "slug": "binary-search",
+        "label": "이분 탐색"
+      },
+      {
+        "slug": "big-o-notation",
+        "label": "Big O"
+      }
+    ]
+  },
+  {
+    "id": "web-runtime",
+    "date": "2026-12-17",
+    "category": "프론트엔드",
+    "title": "브라우저 렌더링과 성능 측정",
+    "summary": "렌더링·메인 스레드·캐시 병목을 구분하고 실제 수치로 최적화 효과를 판단한다.",
+    "weeks": "1–2주",
+    "tasks": [
+      "DevTools로 긴 작업과 레이아웃 비용 측정",
+      "대량 목록 가상화 또는 렌더링 분할을 적용하고 전후 측정",
+      "LCP·INP·CLS의 차이와 측정 환경, 개선의 트레이드오프 정리"
+    ],
+    "deliverable": "동일 조건의 개선 전후 성능 리포트와 재현 코드",
+    "links": [
+      {
+        "slug": "browser-rendering-pipeline",
+        "label": "브라우저 렌더링"
+      },
+      {
+        "slug": "core-web-vitals",
+        "label": "Core Web Vitals"
+      },
+      {
+        "slug": "rendering-performance-optimization",
+        "label": "렌더링 성능"
+      }
+    ]
+  },
+  {
+    "id": "web-platform",
+    "date": "2026-12-17",
+    "category": "프론트엔드",
+    "title": "복잡한 웹 편집기 아키텍처",
+    "summary": "좌표계·렌더링·상태·협업을 분리하여 대규모 상호작용 시스템을 설계한다.",
+    "weeks": "2–3주",
+    "tasks": [
+      "Canvas 편집기에 pan/zoom, 월드 좌표 변환, undo/redo 구현",
+      "서버 상태와 로컬 상태, 렌더링 상태를 분리하고 충돌 시나리오 작성",
+      "단위·통합 테스트 및 1만 개 객체 시 성능 측정"
+    ],
+    "deliverable": "작은 편집기 데모와 아키텍처 결정 기록",
+    "links": [
+      {
+        "slug": "frontend-as-distributed-system",
+        "label": "분산 시스템으로 보는 프론트엔드"
+      },
+      {
+        "slug": "client-data-cache",
+        "label": "클라이언트 캐시"
+      },
+      {
+        "slug": "architecture-docs-c4-adr",
+        "label": "C4·ADR"
+      }
+    ]
+  },
+  {
+    "id": "design-systems",
+    "date": "2026-12-17",
+    "category": "프론트엔드",
+    "title": "디자인 시스템과 접근성",
+    "summary": "재사용 가능한 API부터 키보드·스크린 리더 동작, 릴리스 정책까지 설계한다.",
+    "weeks": "3–4주",
+    "tasks": [
+      "복합 입력 컴포넌트를 설계하고 키보드 조작 테스트",
+      "토큰·버전·호환성 규칙을 정의하고 변경 영향 분석",
+      "접근성과 성능을 기준으로 대안 비교"
+    ],
+    "deliverable": "컴포넌트 예제, 접근성 테스트, 변경 관리 문서",
+    "links": [
+      {
+        "slug": "design-system-building",
+        "label": "디자인 시스템 구축"
+      },
+      {
+        "slug": "design-system-adoption-governance",
+        "label": "디자인 시스템 운영"
+      },
+      {
+        "slug": "web-accessibility",
+        "label": "웹 접근성"
+      }
+    ]
+  },
+  {
+    "id": "distributed-systems",
+    "date": "2026-12-17",
+    "category": "시스템 설계",
+    "title": "분산 시스템과 장애 대응",
+    "summary": "요구량 추정, 데이터 일관성, 캐시, 멱등성, 장애 복구를 하나의 설계로 연결한다.",
+    "weeks": "3–4주",
+    "tasks": [
+      "실시간 메시징 서비스의 읽기·쓰기 트래픽과 저장 용량 추정",
+      "캐시 무효화, 재시도, 중복 요청 및 rate limit의 실패 사례 설계",
+      "p95 지연과 오류율 목표를 정의하고 관측·장애 복구 방안 정리"
+    ],
+    "deliverable": "설계도, 용량 계산, 장애 시나리오 5개",
+    "links": [
+      {
+        "slug": "system-design-concepts-map",
+        "label": "시스템 설계 개념"
+      },
+      {
+        "slug": "idempotency-key",
+        "label": "멱등성 키"
+      },
+      {
+        "slug": "rate-limiting-algorithms",
+        "label": "요청 제한 알고리즘"
+      },
+      {
+        "slug": "percentile-latency",
+        "label": "백분위 지연"
+      }
+    ]
+  },
+  {
+    "id": "api-cloud",
+    "date": "2026-12-17",
+    "category": "시스템 설계",
+    "title": "API와 클라우드 운영 기초",
+    "summary": "웹 애플리케이션의 API·인증·배포·관측 계층을 끝까지 연결한다.",
+    "weeks": "5–6주",
+    "tasks": [
+      "인증과 페이지네이션을 포함한 작은 API 구현",
+      "캐시·DB 장애와 재시도 상황을 테스트",
+      "배포 전후 로그·메트릭·비용을 비교하고 복구 절차 정리"
+    ],
+    "deliverable": "작동하는 API와 배포·운영 체크리스트",
+    "links": [
+      {
+        "slug": "api-pagination-sorting",
+        "label": "API 페이지네이션"
+      },
+      {
+        "slug": "authn-vs-authz",
+        "label": "인증과 인가"
+      },
+      {
+        "slug": "aws-core-services-map",
+        "label": "AWS 핵심 서비스"
+      },
+      {
+        "slug": "observability-basics",
+        "label": "관측성"
+      }
+    ]
+  },
+  {
+    "id": "ai-apps",
+    "date": "2026-12-17",
+    "category": "AI 엔지니어링",
+    "title": "LLM 애플리케이션과 평가",
+    "summary": "검색·도구 호출·스트리밍·평가를 묶고 정확도, 비용, 응답 시간을 비교한다.",
+    "weeks": "5–7주",
+    "tasks": [
+      "작은 문서 검색 앱에 출처 표시와 스트리밍 구현",
+      "도구 호출의 입력 검증, 승인, 실패 복구 설계",
+      "20개 평가 사례로 검색 품질·응답 품질·토큰 비용 기록"
+    ],
+    "deliverable": "실행 가능한 RAG 데모와 평가 데이터셋 및 결과표",
+    "links": [
+      {
+        "slug": "rag-classic-pipeline",
+        "label": "RAG 파이프라인"
+      },
+      {
+        "slug": "agent-tool-design",
+        "label": "에이전트 도구 설계"
+      },
+      {
+        "slug": "llm-evals",
+        "label": "LLM 평가"
+      },
+      {
+        "slug": "llm-observability",
+        "label": "LLM 관측성"
+      }
+    ]
+  },
+  {
+    "id": "technical-communication",
+    "date": "2026-12-17",
+    "category": "기술 커뮤니케이션",
+    "title": "설계 의사결정과 기술 설명",
+    "summary": "문제·제약·대안·결과를 한국어와 영어로 간결하게 전달한다.",
+    "weeks": "매주",
+    "tasks": [
+      "설계 결정 3개를 문제–대안–결정–검증 순서로 기록",
+      "각 결정을 영어로 3분간 설명하고 녹음하여 불명확한 표현 수정",
+      "실제 측정값과 추정값, 개인 기여와 팀 기여를 분리해서 정리"
+    ],
+    "deliverable": "비식별 예시를 사용한 기술 발표 노트와 ADR 3개",
+    "links": [
+      {
+        "slug": "architecture-docs-c4-adr",
+        "label": "C4·ADR"
+      },
+      {
+        "slug": "clean-code-practices",
+        "label": "클린 코드"
+      }
+    ]
+  }
+]
