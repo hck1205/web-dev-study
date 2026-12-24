@@ -1,5 +1,5 @@
 import { createHmac, randomBytes, timingSafeEqual, createHash } from "node:crypto";
-type Claims = { kind: "session" | "oauth"; sub: string; exp: number; verifier?: string };
+type Claims = { kind: "session" | "oauth"; sub: string; exp: number; verifier?: string; returnTo?: string };
 export type Config = { origin: string; owner: string; clientId: string; clientSecret: string; secret: string };
 export function config(env = process.env): Config | null {
   const { BLOG_APP_ORIGIN, BLOG_ALLOWED_GITHUB_USER_ID, BLOG_GITHUB_CLIENT_ID, BLOG_GITHUB_CLIENT_SECRET, BLOG_AUTH_SECRET } = env;
@@ -34,4 +34,8 @@ export function cookie(request: Request, name: string) {
 export const setCookie=(name:string,value:string,maxAge:number)=>`${name}=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
 export function ownerSession(request: Request,c:Config) {
   return verify(cookie(request,sessionName),c.secret,"session")?.sub===c.owner;
+}
+
+export function safeReturnTo(value: string | null | undefined) {
+  return value && /^\/recruiting(?:\/[a-z0-9-]+)?$/.test(value) ? value : "/private-study";
 }
