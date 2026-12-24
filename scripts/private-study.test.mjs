@@ -86,3 +86,34 @@ test("OAuth only returns to allowlisted recruiting pages",async()=>{
     assert.equal(result.headers.get("location"),env.BLOG_APP_ORIGIN+expected);
   }
 });
+
+test("OAuth and recruiting authentication work even before Neon is configured", async()=>{
+  const { BLOG_DATABASE_URL: unused, ...authEnv }=env;
+  const handler=createHandler(()=>{throw Error("unexpected DB access")},authEnv);
+  const status=await handler(req("status"));
+  assert.equal(status.status,200);
+  assert.deepEqual(await status.json(),{configured:true,authenticated:false,databaseConfigured:false});
+  assert.equal((await handler(req("login"))).status,303);
+  assert.equal((await handler(req("recruiting",{headers}))).status,200);
+  assert.equal((await handler(req("snapshot",{headers}))).status,503);
+});
+
+test("standalone Vercel Node adapter preserves OAuth state cookies, redirects and JSON responses",async()=>{
+  const { createNodeHandler }=await import("../server/node-handler.ts");
+  const { createServer, request }=await import("node:http");
+  const store=memory();
+  const handler=createHandler(()=>store,env);
+  const server=createServer(createNodeHandler(handler));
+  await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
+  const send=(action,method="GET",body)=>new Promise((resolve,reject)=>{
+    const r=request({hostname:"127.0.0.1",port:server.address().port,path:"/api/private-study?action="+action,method,headers:{...headers,host:"example.test"}},response=>{
+      const parts=[];response.on("data",part=>parts.push(part));response.on("end",()=>resolve({status:response.statusCode,headers:response.headers,body:Buffer.concat(parts).toString()}));
+    });r.on("error",reject);r.end(body);
+  });
+  try{
+    const status=await send("status");assert.equal(status.status,200);assert.equal(JSON.parse(status.body).authenticated,true);
+    const login=await send("login");assert.equal(login.status,303);assert.match(login.headers.location,/github.com\/login\/oauth\/authorize/);assert.match(login.headers["set-cookie"][0],/HttpOnly; Secure; SameSite=Lax/);
+    const post=await send("snapshot","POST",JSON.stringify({revision:0,data:{bookmarks:"[]"}}));assert.equal(post.status,200);assert.equal(JSON.parse(post.body).revision,1);
+    const logout=await send("logout","POST","{}");assert.equal(logout.status,204);assert.match(logout.headers["set-cookie"][0],/Max-Age=0/);
+  }finally{await new Promise(resolve=>server.close(resolve));}
+});

@@ -45,7 +45,7 @@ export function LoginPanel({next,protectedPage=false}:{next?:string;protectedPag
   const model=usePrivateStudy();
   const target=next&&/^\/recruiting(?:\/[a-z0-9-]+)?$/.test(next)?next:"/private-study";
   return <Panel><div className="icon"><GitHubIcon/></div><h1>{protectedPage?"채용 로드맵은 비공개입니다":"GitHub로 로그인"}</h1><p>{protectedPage?"등록된 GitHub 계정으로 로그인하면 채용 공고와 학습 로드맵을 확인할 수 있습니다.":"개인 학습 기록과 비공개 채용 로드맵에 접근하세요."}</p>
-    {!model.sessionReady?<p role="status">로그인 상태 확인 중…</p>:model.authenticated?<Link className="primary" to={target}>계속하기</Link>:model.status==="unconfigured"||model.status==="error"?<><p className="notice" role="alert">인증 서버에 연결할 수 없습니다. 잠시 후 다시 시도하세요.</p><button onClick={()=>void model.refresh()} disabled={model.busy}>다시 확인</button></>:<a className="primary" href={"/api/private-study?action=login&next="+encodeURIComponent(target)}><GitHubIcon/>GitHub로 계속하기</a>}
+    {!model.sessionReady?<p role="status">로그인 상태 확인 중…</p>:model.authenticated?<Link className="primary" to={target}>계속하기</Link>:model.status==="unconfigured"||model.status==="error"?<><p className="notice" role="alert">{model.status==="unconfigured"?"GitHub OAuth 환경 변수가 설정되지 않았거나 값이 올바르지 않습니다.":"인증 서버에 연결할 수 없습니다. 잠시 후 다시 시도하세요."}</p><button onClick={()=>void model.refresh()} disabled={model.busy}>다시 확인</button></>:<a className="primary" href={"/api/private-study?action=login&next="+encodeURIComponent(target)}><GitHubIcon/>GitHub로 계속하기</a>}
     <Link className="secondary" to="/">공개 스터디로 돌아가기</Link></Panel>;
 }
 export function RecruitingGate({children}:{children:ReactNode}){

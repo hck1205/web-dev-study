@@ -21,3 +21,7 @@ Run `pnpm private-study:test` for mock OAuth/DB authorization tests. Live Neon i
 ## 로그인 및 비공개 채용
 
 공통 헤더 로그인 또는 `/login`에서 GitHub OAuth를 시작한다. 채용 목록과 상세 경로는 인증 전 렌더링하지 않으며, 공고 데이터는 소유자 인증을 검증한 `/api/private-study?action=recruiting`에서만 반환한다. 공개 지식 로드맵에는 일반 예시만 포함하고 로그인 후 기존 채용 예시를 추가한다. 일반 지식과 글은 공개 상태를 유지한다. 이전 공개 배포 및 저장소에 이미 노출된 자료는 소급하여 비공개가 되지 않는다.
+
+## 운영 상태 확인
+
+`GET /api/private-study?action=status`는 인증 설정이 정상일 때 HTTP 200과 `configured: true`를 반환한다. 비로그인에서는 `authenticated: false`가 정상이다. `databaseConfigured`는 연결 문자열 등록 여부만 표시하며 DB 접속 성공을 뜻하지 않는다. OAuth는 Neon 연결과 독립적으로 동작하며 DB 미설정 시 개인 스냅샷 API만 503으로 응답한다. HTTP 500 FUNCTION_INVOCATION_FAILED는 Vercel Runtime Logs를 확인한다.

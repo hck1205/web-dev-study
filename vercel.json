@@ -90,5 +90,10 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/private-study.ts": {
+      "includeFiles": "src/features/recruiting/registry/jobs.json"
+    }
+  }
 }

@@ -16,9 +16,10 @@ export function PrivateStudyProvider({children}:{children:ReactNode}){
   }
   async function refresh(){
     if(locked.current)return;locked.current=true;setBusy(true);
+    let verified=false;
     try{
       const result=await api("status");
-      active.current=!!result.authenticated;setAuthenticated(active.current);setSessionReady(true);
+      active.current=!!result.authenticated;setAuthenticated(active.current);setSessionReady(true);verified=active.current;
       if(!active.current){setStatus("guest");setRemote(null);return;}
       const record=await cloud();setRemote(record);
       const m=marker();const current=await hash(localSnapshot());
@@ -28,8 +29,8 @@ export function PrivateStudyProvider({children}:{children:ReactNode}){
       setMessage(m&&m.revision!==record.revision?"서버와 이 기기의 버전이 다릅니다. 아래에서 어느 기록을 사용할지 선택하세요.":m&&m.hash!==current?"아직 저장하지 않은 변경 사항이 있습니다.":"");
     }catch(error){
       setSessionReady(true);
-      if((error as {status?:number})?.status===503){active.current=false;setAuthenticated(false);setRemote(null);setStatus("unconfigured");setMessage("서버 설정 또는 연결을 확인하세요.");}
-      else {if(!active.current)setAuthenticated(false);failure(error);}
+      if(!verified&&(error as {status?:number})?.status===503){active.current=false;setAuthenticated(false);setRemote(null);setStatus("unconfigured");setMessage("서버 설정 또는 연결을 확인하세요.");}
+      else {if(!verified){active.current=false;setAuthenticated(false);setRemote(null);}failure(error);}
     }finally{locked.current=false;setBusy(false);}
   }
   async function send(){
