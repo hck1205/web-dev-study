@@ -1,15 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ATOMS, ROLE_EXAMPLES, composeRoadmap, findAtoms, getRoadmapTargets } from "../../registry";
-import type { KnowledgeRoadmap } from "../../registry";
+import { ROLE_EXAMPLES, composeRoadmap, findAtoms, getRoadmapTargets } from "../../registry";
+import type { KnowledgeAtom, KnowledgeRoadmap } from "../../registry";
 
 const KEY = "web-dev-study:knowledge-roadmaps:v1";
 const DONE_KEY = "web-dev-study:knowledge-completed:v1";
 const blank = (): KnowledgeRoadmap => ({ version: 1, title: "", company: "", sourceUrl: "", requirements: [], targets: [], requirementMappings: {} });
-const atomIds = new Set(ATOMS.map(atom => atom.id));
 
-function isPlan(value: unknown): value is KnowledgeRoadmap {
+function isPlan(value: unknown, atomIds: ReadonlySet<string>): value is KnowledgeRoadmap {
   if (!value || typeof value !== "object") return false;
   const plan = value as KnowledgeRoadmap;
   return plan.version === 1 && [plan.title, plan.company, plan.sourceUrl].every(v => typeof v === "string")
@@ -19,7 +18,8 @@ function isPlan(value: unknown): value is KnowledgeRoadmap {
     && Object.entries(plan.requirementMappings).every(([key, ids]) => plan.requirements.includes(key) && Array.isArray(ids) && ids.every(id => typeof id === "string" && atomIds.has(id)));
 }
 
-export function useRoadmapBuilder() {
+export function useRoadmapBuilder(atoms: KnowledgeAtom[]) {
+  const atomIds = useMemo(() => new Set(atoms.map(atom => atom.id)), [atoms]);
   const [plan, setPlan] = useState<KnowledgeRoadmap>(blank);
   const [saved, setSaved] = useState<KnowledgeRoadmap[]>([]);
   const [completed, setCompleted] = useState<string[]>([]);
@@ -30,16 +30,16 @@ export function useRoadmapBuilder() {
   useEffect(() => {
     try {
       const raw: unknown = JSON.parse(localStorage.getItem(KEY) ?? "[]");
-      if (Array.isArray(raw)) setSaved(raw.filter(isPlan));
+      if (Array.isArray(raw)) setSaved(raw.filter((value): value is KnowledgeRoadmap => isPlan(value, atomIds)));
       const done: unknown = JSON.parse(localStorage.getItem(DONE_KEY) ?? "[]");
       if (Array.isArray(done)) setCompleted(done.filter((x): x is string => typeof x === "string" && atomIds.has(x)));
     } catch { setMessage("저장된 로드맵을 읽을 수 없습니다."); }
-  }, []);
+  }, [atomIds]);
 
   const requirements = useMemo(() => [...new Set(requirementText.split("\n").map(v => v.trim()).filter(Boolean))], [requirementText]);
-  const roadmap = useMemo(() => composeRoadmap(ATOMS, getRoadmapTargets({ ...plan, requirements })), [plan, requirements]);
-  const matches = useMemo(() => requirements.map(requirement => ({ requirement, atoms: findAtoms(ATOMS, requirement, 5) })), [requirements]);
-  const results = useMemo(() => findAtoms(ATOMS, query, 30), [query]);
+  const roadmap = useMemo(() => composeRoadmap(atoms, getRoadmapTargets({ ...plan, requirements })), [atoms, plan, requirements]);
+  const matches = useMemo(() => requirements.map(requirement => ({ requirement, atoms: findAtoms(atoms, requirement, 5) })), [atoms, requirements]);
+  const results = useMemo(() => findAtoms(atoms, query, 30), [atoms, query]);
   const snapshot = { ...plan, requirements, requirementMappings: Object.fromEntries(Object.entries(plan.requirementMappings).filter(([key]) => requirements.includes(key))) };
   const done = roadmap.filter(({ atom }) => completed.includes(atom.id)).length;
 
@@ -88,9 +88,9 @@ export function useRoadmapBuilder() {
   function importPlan() {
     try {
       const value: unknown = JSON.parse(importText);
-      if (!isPlan(value)) throw new Error("invalid");
+      if (!isPlan(value, atomIds)) throw new Error("invalid");
       load(value); setImportText(""); setMessage("로드맵을 불러왔습니다.");
     } catch { setMessage("JSON 형식 또는 지식 ID가 올바르지 않습니다."); }
   }
-  return { plan, saved, completed, query, setQuery, requirementText, setRequirementText, importText, setImportText, message, roadmap, matches, results, done, field, toggle, toggleMapping, removeTarget, persist, removeSaved, toggleDone, exportPlan, importPlan, load, blank, examples: ROLE_EXAMPLES, atomCount: ATOMS.length, reviewedCount: ATOMS.filter(a => a.status === "reviewed").length };
+  return { plan, saved, completed, query, setQuery, requirementText, setRequirementText, importText, setImportText, message, roadmap, matches, results, done, field, toggle, toggleMapping, removeTarget, persist, removeSaved, toggleDone, exportPlan, importPlan, load, blank, examples: ROLE_EXAMPLES, atomCount: atoms.length, reviewedCount: atoms.filter(a => a.status === "reviewed").length };
 }

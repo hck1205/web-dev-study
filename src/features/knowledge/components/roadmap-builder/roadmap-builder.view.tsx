@@ -1,11 +1,41 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import type { KnowledgeAtom } from "../../registry/types";
 import { Container, PageHeader } from "@/common/design-system";
 import { useRoadmapBuilder } from "./roadmap-builder";
 import { Item, Panel, Row, Small } from "./roadmap-builder.styled";
 
 export function RoadmapBuilder() {
-  const s = useRoadmapBuilder();
+  const [atoms, setAtoms] = useState<KnowledgeAtom[] | null>(null);
+  const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    const controller = new AbortController();
+    setError(false);
+    fetch("/knowledge/atoms.json", { signal: controller.signal, cache: "no-cache" })
+      .then(response => {
+        if (!response.ok) throw new Error("Catalog unavailable");
+        return response.json();
+      })
+      .then(value => {
+        if (!Array.isArray(value) || value.length === 0) throw new Error("Invalid catalog");
+        if (!controller.signal.aborted) setAtoms(value as KnowledgeAtom[]);
+      })
+      .catch(() => { if (!controller.signal.aborted) setError(true); });
+    return () => controller.abort();
+  }, [attempt]);
+  if (!atoms) return <Container size="narrow">
+    <PageHeader title="지식 기반 로드맵" />
+    <Panel><Small role="status">{error ? "지식 카탈로그를 불러오지 못했습니다. 저장된 로드맵은 변경되지 않았습니다." : "지식 카탈로그를 불러오는 중…"}</Small>
+      {error && <button onClick={() => setAttempt(n => n + 1)}>다시 시도</button>}
+    </Panel>
+  </Container>;
+  return <LoadedRoadmapBuilder atoms={atoms} />;
+}
+
+function LoadedRoadmapBuilder({ atoms }: { atoms: KnowledgeAtom[] }) {
+  const s = useRoadmapBuilder(atoms);
   const choices = [...s.examples, ...s.saved];
   return (
     <Container size="narrow">

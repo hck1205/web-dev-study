@@ -74,6 +74,14 @@ function generate(root, posts, reviewed, units = []) {
   return result;
 }
 
+function writeCatalog(root, registry, result, reviewed) {
+  // Keep full catalog out of the Next module graph.
+  const publicDir = path.join(root, "public", "knowledge");
+  fs.mkdirSync(publicDir, { recursive: true });
+  fs.writeFileSync(path.join(publicDir, "atoms.json"), JSON.stringify(result));
+  fs.writeFileSync(path.join(registry, "atoms.generated.json"), JSON.stringify(reviewed));
+}
+
 if (require.main === module) {
   require("sucrase/register/ts");
   const root = path.join(__dirname, "..");
@@ -93,8 +101,9 @@ if (require.main === module) {
   for (const role of roles) {
     if (role.version !== 1 || !Array.isArray(role.requirements) || !Array.isArray(role.targets) || !role.requirementMappings || getRoadmapTargets(role).some(id => !ids.has(id))) throw new Error("Invalid roadmap: " + role.title);
   }
-  fs.writeFileSync(path.join(registry, "atoms.generated.json"), JSON.stringify(result));
+  validateJobs(jobs, new Set(reviewed.map(atom => atom.id)));
+  writeCatalog(root, registry, result, reviewed);
   fs.writeFileSync(path.join(registry, "roles.generated.json"), JSON.stringify(roles));
   console.log("Knowledge: " + POSTS.length + " posts, " + result.length + " atoms (" + reviewed.length + " reviewed)");
 }
-module.exports = { sections, candidatesFor, practiceCandidates, generate };
+module.exports = { sections, candidatesFor, practiceCandidates, generate, writeCatalog };

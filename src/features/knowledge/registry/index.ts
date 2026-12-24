@@ -1,3 +1,4 @@
+// Only the reviewed graph is imported by application code. Full catalog is a static asset.
 import generated from "./atoms.generated.json";
 import roleData from "./roles.generated.json";
 import type { KnowledgeAtom, KnowledgeRoadmap } from "./types";

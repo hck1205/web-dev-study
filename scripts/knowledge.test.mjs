@@ -71,3 +71,19 @@ test("deadline expiry uses exact KST timestamp; unknown and unresolved remain se
   assert.equal(getJobStatus(jobs.find(x=>x.id==="apple-bpr-fe"), Date.now()), "unknown");
   assert.equal(getJobStatus(jobs.find(x=>x.id==="cj-axlab-fe"), Date.now()), "rolling");
 });
+
+test("full catalog is a static asset, while the generated import contains reviewed atoms only", () => {
+  const { writeCatalog } = require("./knowledge-index.cjs");
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const root = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "knowledge-test-"));
+  try {
+    const registry = path.join(root, "registry");
+    fs.mkdirSync(registry);
+    const reviewed = [atom("reviewed")];
+    const candidate = {...atom("candidate"),status:"candidate"};
+    writeCatalog(root, registry, [...reviewed, candidate], reviewed);
+    assert.deepEqual(JSON.parse(fs.readFileSync(path.join(registry,"atoms.generated.json"),"utf8")),reviewed);
+    assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root,"public/knowledge/atoms.json"),"utf8")),[...reviewed,candidate]);
+  } finally { fs.rmSync(root,{recursive:true,force:true}); }
+});

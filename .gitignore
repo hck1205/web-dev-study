@@ -11,3 +11,6 @@ next-env.d.ts
 # Generated from MDX during build / dev / typecheck
 src/features/knowledge/registry/atoms.generated.json
 src/features/knowledge/registry/roles.generated.json
+
+# Full catalog is a generated public asset, never part of the JS module graph.
+/public/knowledge/atoms.json
