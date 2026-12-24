@@ -1,6 +1,6 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import { useParams } from "@/common/routing/navigation";
 import { useMemo } from "react";
 import { getPostBySlug, postHref } from "@/features/posts/registry";
 import { type Stage, stageOf, useGetStudyProgress } from "../../atoms/study-progress";

@@ -4,7 +4,7 @@
 
 ## Stack
 
-Next.js (App Router) · React · TypeScript · MDX · Emotion · Jotai · Axios · TanStack Query
+Vite 8 (Rolldown / Oxc) · React 19 · React Router 7 · TypeScript · MDX static modules · Emotion · Jotai · Axios · TanStack Query
 
 ## 심화 학습
 
@@ -14,7 +14,7 @@ Next.js (App Router) · React · TypeScript · MDX · Emotion · Jotai · Axios 
 
 ```bash
 pnpm install
-pnpm dev        # http://localhost:3000
+pnpm dev        # http://localhost:5173
 pnpm build
 pnpm typecheck
 ```
@@ -42,3 +42,11 @@ pnpm typecheck
 - /recruiting: 회사별 공고·마감 상태 목록 및 직무별 조합 로드맵.
 - [채용 로드맵 운영 가이드](docs/recruiting-roadmaps.md)
 - jobs.json에서 공고와 요구사항을 업데이트하면 기존 지식 그래프와 /knowledge 편집기에 자동 연결된다.
+
+## Static content builds
+
+- `pnpm build`: content indices → knowledge index → parallel MDX compilation → TypeScript → Vite bundle → static HTML and sitemap.
+- Only UI modules enter Vite. Each MDX article emits an independent ESM under `/content/posts/`; the client loads only the selected article. The generated HTML preserves article text and metadata for search engines; interactive diagrams hydrate through the original React components after the app loads.
+- `CONTENT_WORKERS=1` caps compilation to one worker on a low-memory CI runner (default up to four). Content hashes permit reuse of unchanged generated files within a retained workspace; a clean Vercel deployment may rebuild all content.
+- Frontend routes remain compatible with existing deep links; Vercel serves `dist`, with static article HTML and an SPA fallback for client-rendered routes.
+- Knowledge candidate data is a static JSON asset, not a bundled module.

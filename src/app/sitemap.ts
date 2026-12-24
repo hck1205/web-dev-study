@@ -1,4 +1,4 @@
-import type { MetadataRoute } from "next";
+import type { MetadataRoute } from "@/common/routing/metadata";
 import { siteUrl } from "@/common/config/site";
 import { ALL_TAGS, POSTS, postHref, tagHref } from "@/features/posts";
 import { QUIZ_TOPICS, quizHref } from "@/features/quiz/registry";

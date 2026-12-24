@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/common/routing/link";
 import { Button, EmptyState } from "@/common/design-system";
 import { QuestionCard } from "@/features/quiz/components/quiz-player";
 import { useReviewSession } from "./review-session";

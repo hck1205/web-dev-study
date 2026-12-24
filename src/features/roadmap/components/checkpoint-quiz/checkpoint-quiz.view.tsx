@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/common/routing/link";
 import { Container, PageHeader } from "@/common/design-system";
 import { CrumbLinks } from "@/common/components/crumb-links";
 import { QuizPlayer } from "@/features/quiz/components/quiz-player";

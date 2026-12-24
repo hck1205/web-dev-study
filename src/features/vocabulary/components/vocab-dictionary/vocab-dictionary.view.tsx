@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/common/routing/link";
 import { Button, ChoiceChip, Container, EmptyState, PageHeader } from "@/common/design-system";
 import { STATUS_LABELS, type WordStatus } from "../../atoms/vocab-progress";
 import { POS_LABELS, THEME_LABELS, type CefrLevel, type VocabTheme } from "../../registry";

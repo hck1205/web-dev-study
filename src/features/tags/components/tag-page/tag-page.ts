@@ -1,6 +1,6 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import { useParams } from "@/common/routing/navigation";
 import { ALL_COMPANIES, ALL_TAGS, POSTS, postsWithTag, sortByDateDesc, tagLabel } from "@/features/posts";
 
 export function useTagPage() {

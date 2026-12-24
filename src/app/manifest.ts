@@ -1,4 +1,4 @@
-import type { MetadataRoute } from "next";
+import type { MetadataRoute } from "@/common/routing/metadata";
 import { SITE } from "@/common/config/site";
 
 // 홈 화면에 설치할 수 있게 하는 웹 앱 매니페스트. /manifest.webmanifest 로 제공되고 <head>에 자동으로 연결된다.

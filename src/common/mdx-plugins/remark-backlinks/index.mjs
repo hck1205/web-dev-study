@@ -24,15 +24,22 @@ const slugFromPath = (path = "") => path.replace(/\\/g, "/").match(/\/posts\/([^
 export default function remarkBacklinks(options = {}) {
   const posts = options.posts ?? [];
 
+  const entries = posts.flatMap(post => (post.keywords ?? []).map(keyword => ({ post, keyword, pattern: new RegExp(keywordPattern(keyword)) }))).sort((a,b) => b.keyword.length-a.keyword.length);
   return (tree, file) => {
     const self = slugFromPath(file.path ?? file.history?.[0]);
     const linked = new Set();
+    // Filter candidate regexes against the AST text once, not at every paragraph.
+    const textNodes = [];
+    const gather = node => {
+      if (node.type === "text") textNodes.push(node.value);
+      else if (Array.isArray(node.children)) node.children.forEach(gather);
+    };
+    gather(tree);
+    const text = textNodes.join("\n");
+    const relevant = entries.filter(({post, keyword, pattern}) => post.slug !== self && text.includes(keyword) && pattern.test(text));
 
     // 긴 키워드부터 찾아야 "리프레시 토큰"보다 "토큰"이 먼저 잡히는 일이 없다.
-    const entries = posts
-      .filter((post) => post.slug !== self)
-      .flatMap((post) => (post.keywords ?? []).map((keyword) => ({ post, keyword })))
-      .sort((a, b) => b.keyword.length - a.keyword.length);
+
 
     const walk = (node, parents) => {
       if (node.type === "link" && typeof node.url === "string" && node.url.startsWith("/posts/")) {
@@ -59,9 +66,9 @@ export default function remarkBacklinks(options = {}) {
 
     /** 텍스트 하나에서 아직 링크하지 않은 글의 키워드를 찾아 [text, link, text] 로 나눈다. */
     const linkText = (value) => {
-      for (const { post, keyword } of entries) {
-        if (linked.has(post.slug)) continue;
-        const match = new RegExp(keywordPattern(keyword)).exec(value);
+      for (const { post, pattern } of relevant) {
+        if (post.slug === self || linked.has(post.slug)) continue;
+        const match = pattern.exec(value);
         if (!match) continue;
 
         linked.add(post.slug);

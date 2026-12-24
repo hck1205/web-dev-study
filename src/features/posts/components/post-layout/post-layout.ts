@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/common/routing/navigation";
 import { useRef } from "react";
 import { findTopicByKey, topicCrumbs } from "@/features/topics/registry";
 import { formatDate, getPostByPathname } from "../../registry";

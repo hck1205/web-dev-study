@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/common/routing/link";
 import { Button, ChoiceChip, Container, PageHeader } from "@/common/design-system";
 import { THEME_LABELS, type VocabTheme } from "../../registry";
 import { ChoiceCard } from "./choice-card";

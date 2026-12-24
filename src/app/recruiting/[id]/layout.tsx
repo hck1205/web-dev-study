@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata } from "@/common/routing/metadata";
 import type { ReactNode } from "react";
 import { JOBS, getJob } from "@/features/recruiting/registry";
 

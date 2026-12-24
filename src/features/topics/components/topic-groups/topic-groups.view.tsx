@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/common/routing/link";
 import { useTopicGroups } from "./topic-groups";
 import { Count, Group, GroupTitle, Links, TopicLink } from "./topic-groups.styled";
 import type { TopicLinkData } from "./topic-groups.type";

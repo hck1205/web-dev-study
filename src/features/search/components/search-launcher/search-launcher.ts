@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter } from "@/common/routing/navigation";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { ALL_TAGS, POSTS, postHref, tagHref, tagLabel } from "@/features/posts";
 import { useGetSearchOpen, useResetSearchOpen, useSetSearchOpen } from "../../atoms/search-open";

@@ -20,11 +20,16 @@ export default function remarkGlossary(options = {}) {
   const terms = options.terms ?? [];
   // 긴 표기부터 찾아야 "리버스 프록시"보다 "프록시"가 먼저 잡히지 않는다
   const entries = terms
-    .flatMap((entry) => [entry.term, ...(entry.aliases ?? [])].map((key) => ({ key, entry })))
+    .flatMap((entry) => [entry.term, ...(entry.aliases ?? [])].map((key) => ({ key, entry, regex: new RegExp(pattern(key)) })))
     .sort((a, b) => b.key.length - a.key.length);
 
   return (tree) => {
     const used = new Set();
+    const textNodes = [];
+    const gather = node => { if (node.type === "text") textNodes.push(node.value); else if (Array.isArray(node.children)) node.children.forEach(gather); };
+    gather(tree);
+    const text = textNodes.join("\n");
+    const relevant = entries.filter(({key, regex}) => text.includes(key) && regex.test(text));
 
     const walk = (node) => {
       if (!Array.isArray(node.children)) return;
@@ -44,9 +49,9 @@ export default function remarkGlossary(options = {}) {
     };
 
     const wrapText = (value) => {
-      for (const { key, entry } of entries) {
+      for (const { regex, entry } of relevant) {
         if (used.has(entry.term)) continue;
-        const match = new RegExp(pattern(key)).exec(value);
+        const match = regex.exec(value);
         if (!match) continue;
         used.add(entry.term);
         const before = value.slice(0, match.index);

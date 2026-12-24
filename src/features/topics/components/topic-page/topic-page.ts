@@ -1,6 +1,6 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import { useParams } from "@/common/routing/navigation";
 import { POSTS, sortByDateDesc } from "@/features/posts";
 import { findTopic, isInTopic, TOPIC_TREE, topicCrumbs, topicKey } from "../../registry";
 import { toLinkData } from "../topic-groups";

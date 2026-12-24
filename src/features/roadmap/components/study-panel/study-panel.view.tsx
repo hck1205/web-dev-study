@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/common/routing/link";
 import { Button } from "@/common/design-system";
 import { CrumbLinks } from "@/common/components/crumb-links";
 import { PostQuiz } from "@/features/quiz/components/post-quiz";

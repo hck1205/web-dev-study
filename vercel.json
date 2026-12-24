@@ -1,4 +1,58 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "nextjs"
+  "framework": "vite",
+  "buildCommand": "pnpm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/posts",
+      "destination": "/"
+    },
+    {
+      "source": "/knowledge",
+      "destination": "/"
+    },
+    {
+      "source": "/recruiting/:path*",
+      "destination": "/"
+    },
+    {
+      "source": "/advanced-study",
+      "destination": "/"
+    },
+    {
+      "source": "/bookmarks",
+      "destination": "/"
+    },
+    {
+      "source": "/map",
+      "destination": "/"
+    },
+    {
+      "source": "/quiz/:path*",
+      "destination": "/"
+    },
+    {
+      "source": "/roadmap/:path*",
+      "destination": "/"
+    },
+    {
+      "source": "/study",
+      "destination": "/"
+    },
+    {
+      "source": "/tags/:path*",
+      "destination": "/"
+    },
+    {
+      "source": "/topics/:path*",
+      "destination": "/"
+    },
+    {
+      "source": "/vocabulary/:path*",
+      "destination": "/"
+    }
+  ]
 }
