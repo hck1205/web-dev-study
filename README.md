@@ -56,3 +56,7 @@ pnpm typecheck
 `/algorithm-lab` is a browser-based JS/TS practice workspace. The catalog, starter code, public tests and reference solutions are generated from existing LeetCode MDX entries (`pnpm algorithm:index`). Solutions are fetched separately on demand. The executor uses a sandboxed opaque-origin iframe and a disposable Web Worker with network access denied by CSP, timeout and cancellation. Both the Lab and existing MDX playgrounds use the same runtime.
 
 `pnpm algorithm:test` validates the generated catalog against its reference implementations. Drafts, progress and timed three-problem practice sessions persist locally in the browser. Tests are public; this is not a proctored judge, a server benchmark, or a hard memory-limited execution service. No additional execution server is required.
+
+### Private study sync
+
+The `/private-study` page adds owner-only GitHub OAuth and Neon PostgreSQL learning synchronization. Public study pages and the browser-only algorithm runtime remain available. See [setup instructions](docs/private-study-setup.md) for one-time Neon, OAuth and Vercel configuration. Until configured, the private API fails closed and local learning still works.
