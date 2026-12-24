@@ -10,10 +10,12 @@ import { editorTheme } from "./use-code-editor.utils";
  * CodeMirror 6 에디터를 div에 붙인다. 에디터 코드는 크기가 커서 화면에 붙을 때 불러온다.
  * 불러오기 전에는 view가 같은 코드를 <pre>로 보여 준다.
  */
-export function useCodeEditor({ initialDoc, language, onRun }: UseCodeEditorOptions) {
+export function useCodeEditor({ initialDoc, language, onRun, onChange }: UseCodeEditorOptions) {
   const containerRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<EditorView | null>(null);
   const onRunRef = useRef(onRun);
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
   const [ready, setReady] = useState(false);
   // 에디터가 붙기 전에 바뀐 내용(풀이 보기 등). 붙을 때 이 내용으로 시작하고, 그 전까지는 fallback으로 보여 준다.
   const [pendingDoc, setPendingDoc] = useState(initialDoc);
@@ -54,6 +56,7 @@ export function useCodeEditor({ initialDoc, language, onRun }: UseCodeEditorOpti
           basicSetup,
           javascript({ typescript: language === "typescript" }),
           EditorView.lineWrapping,
+          EditorView.updateListener.of(update => { if (update.docChanged) onChangeRef.current?.(update.state.doc.toString()); }),
           EditorView.theme(editorTheme),
           syntaxHighlighting(highlight),
           EditorView.contentAttributes.of({ "aria-label": "코드 편집기" }),

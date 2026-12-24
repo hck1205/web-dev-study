@@ -5,4 +5,5 @@ export interface UseCodeEditorOptions {
   language: PlaygroundLanguage;
   /** Ctrl/⌘ + Enter */
   onRun: () => void;
+  onChange?: (code: string) => void;
 }

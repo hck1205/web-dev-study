@@ -21,3 +21,5 @@ public/manifest.webmanifest
 public/sitemap.xml
 public/robots.txt
 src/features/knowledge/registry/roles.generated.ts
+
+/public/algorithm-data/

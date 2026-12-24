@@ -50,3 +50,9 @@ pnpm typecheck
 - `CONTENT_WORKERS=1` caps compilation to one worker on a low-memory CI runner (default up to four). Content hashes permit reuse of unchanged generated files within a retained workspace; a clean Vercel deployment may rebuild all content.
 - Frontend routes remain compatible with existing deep links; Vercel serves `dist`, with static article HTML and an SPA fallback for client-rendered routes.
 - Knowledge candidate data is a static JSON asset, not a bundled module.
+
+### Algorithm Lab
+
+`/algorithm-lab` is a browser-based JS/TS practice workspace. The catalog, starter code, public tests and reference solutions are generated from existing LeetCode MDX entries (`pnpm algorithm:index`). Solutions are fetched separately on demand. The executor uses a sandboxed opaque-origin iframe and a disposable Web Worker with network access denied by CSP, timeout and cancellation. Both the Lab and existing MDX playgrounds use the same runtime.
+
+`pnpm algorithm:test` validates the generated catalog against its reference implementations. Drafts, progress and timed three-problem practice sessions persist locally in the browser. Tests are public; this is not a proctored judge, a server benchmark, or a hard memory-limited execution service. No additional execution server is required.
