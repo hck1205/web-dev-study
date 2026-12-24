@@ -1,7 +1,16 @@
 import { config, cookie, setCookie, sign, verify, random, challenge, ownerSession, sessionName, stateName, safeReturnTo } from "./private-auth.ts";
-import { database, type StudyStore } from "./private-db.ts";
+import type { StudyStore } from "./private-db.ts";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { validSnapshot, MAX_BYTES } from "../src/common/private-study/keys.ts";
-import jobs from "../src/features/recruiting/registry/jobs.json" with { type: "json" };
+// Keep auth cold starts independent of the database driver and private JSON module loading.
+const database = (url: string): StudyStore => ({
+  async read(owner) { return (await import("./private-db.ts")).database(url).read(owner); },
+  async write(owner, revision, data) { return (await import("./private-db.ts")).database(url).write(owner, revision, data); },
+});
+function recruitingJobs() {
+  return JSON.parse(readFileSync(resolve(process.cwd(), "src/features/recruiting/registry/jobs.json"), "utf8"));
+}
 const security={"Cache-Control":"private, no-store, max-age=0","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer"};
 const json=(data:unknown,status=200)=>Response.json(data,{status,headers:security});
 function redirect(location:string,cookies:string[]=[]){
@@ -19,12 +28,12 @@ async function readBody(req:Request) {
 export function createHandler(getStore: (url:string)=>StudyStore=database, env:NodeJS.ProcessEnv=process.env, requestFetch:typeof fetch=fetch){
   return async (request:Request):Promise<Response>=>{
     const c=config(env), action=new URL(request.url).searchParams.get("action")??"status";
-    const configured=!!c&&!!env.BLOG_DATABASE_URL;
+    const configured=!!c;
     if(!configured || !c) return json({configured:false,authenticated:false,error:"not_configured"},503);
     if(new URL(request.url).origin!==c.origin)return json({error:"wrong_host"},403);
     const page=c.origin+"/private-study", callback=c.origin+"/api/private-study?action=callback";
     try{
-      if(request.method==="GET" && action==="status")return json({configured:true,authenticated:ownerSession(request,c)});
+      if(request.method==="GET" && action==="status")return json({configured:true,authenticated:ownerSession(request,c),databaseConfigured:!!env.BLOG_DATABASE_URL});
       if(request.method==="GET" && action==="login"){
         const state=random(),verifier=random();
         const returnTo=safeReturnTo(new URL(request.url).searchParams.get("next"));
@@ -48,7 +57,8 @@ export function createHandler(getStore: (url:string)=>StudyStore=database, env:N
       if(!ownerSession(request,c))return json({error:"unauthorized"},401);
       if(request.method==="POST"&&request.headers.get("origin")!==c.origin)return json({error:"forbidden_origin"},403);
       if(request.method==="POST"&&action==="logout")return new Response(null,{status:204,headers:{...security,"Set-Cookie":setCookie(sessionName,"",0)}});
-      if(request.method==="GET"&&action==="recruiting")return json(jobs);
+      if(request.method==="GET"&&action==="recruiting")return json(recruitingJobs());
+      if(action==="snapshot"&&!env.BLOG_DATABASE_URL)return json({error:"database_not_configured"},503);
       if(request.method==="GET"&&action==="snapshot")return json(await getStore(env.BLOG_DATABASE_URL!).read(c.owner));
       if(request.method==="POST"&&action==="snapshot"){
         let body;try{body=await readBody(request);}catch{return json({error:"invalid_body"},400);}
@@ -57,6 +67,6 @@ export function createHandler(getStore: (url:string)=>StudyStore=database, env:N
         return result?json(result):json({error:"conflict"},409);
       }
       return json({error:"not_found"},404);
-    }catch{return json({error:"service_unavailable"},503);}
+    }catch(error){console.error("private-study action failed", error instanceof Error ? error.name : "unknown");return json({error:"service_unavailable"},503);}
   };
 }

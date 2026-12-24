@@ -1,4 +1,5 @@
 import { createHandler } from "../server/private-handler.ts";
-const handler=createHandler();
-export const GET=handler;
-export const POST=handler;
+import { createNodeHandler } from "../server/node-handler.ts";
+
+// Vite is a static frontend; use Vercel's Node req/res function entry point.
+export default createNodeHandler(createHandler());
