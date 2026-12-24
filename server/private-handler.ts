@@ -18,7 +18,7 @@ async function readBody(req:Request) {
 export function createHandler(getStore: (url:string)=>StudyStore=database, env:NodeJS.ProcessEnv=process.env, requestFetch:typeof fetch=fetch){
   return async (request:Request):Promise<Response>=>{
     const c=config(env), action=new URL(request.url).searchParams.get("action")??"status";
-    const configured=!!c&&!!env.DATABASE_URL;
+    const configured=!!c&&!!env.BLOG_DATABASE_URL;
     if(!configured || !c) return json({configured:false,authenticated:false,error:"not_configured"},503);
     if(new URL(request.url).origin!==c.origin)return json({error:"wrong_host"},403);
     const page=c.origin+"/private-study", callback=c.origin+"/api/private-study?action=callback";
@@ -46,11 +46,11 @@ export function createHandler(getStore: (url:string)=>StudyStore=database, env:N
       if(!ownerSession(request,c))return json({error:"unauthorized"},401);
       if(request.method==="POST"&&request.headers.get("origin")!==c.origin)return json({error:"forbidden_origin"},403);
       if(request.method==="POST"&&action==="logout")return new Response(null,{status:204,headers:{...security,"Set-Cookie":setCookie(sessionName,"",0)}});
-      if(request.method==="GET"&&action==="snapshot")return json(await getStore(env.DATABASE_URL!).read(c.owner));
+      if(request.method==="GET"&&action==="snapshot")return json(await getStore(env.BLOG_DATABASE_URL!).read(c.owner));
       if(request.method==="POST"&&action==="snapshot"){
         let body;try{body=await readBody(request);}catch{return json({error:"invalid_body"},400);}
         if(!body||!Number.isSafeInteger(body.revision)||body.revision<0||body.revision>=2147483647||!validSnapshot(body.data))return json({error:"invalid_snapshot"},400);
-        const result=await getStore(env.DATABASE_URL!).write(c.owner,body.revision,body.data);
+        const result=await getStore(env.BLOG_DATABASE_URL!).write(c.owner,body.revision,body.data);
         return result?json(result):json({error:"conflict"},409);
       }
       return json({error:"not_found"},404);

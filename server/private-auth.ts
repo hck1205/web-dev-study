@@ -2,10 +2,10 @@ import { createHmac, randomBytes, timingSafeEqual, createHash } from "node:crypt
 type Claims = { kind: "session" | "oauth"; sub: string; exp: number; verifier?: string };
 export type Config = { origin: string; owner: string; clientId: string; clientSecret: string; secret: string };
 export function config(env = process.env): Config | null {
-  const { APP_ORIGIN, ALLOWED_GITHUB_USER_ID, GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, AUTH_SECRET } = env;
-  if (!APP_ORIGIN || !ALLOWED_GITHUB_USER_ID || !/^\d+$/.test(ALLOWED_GITHUB_USER_ID) || !GITHUB_CLIENT_ID || !GITHUB_CLIENT_SECRET || !AUTH_SECRET || AUTH_SECRET.length < 32) return null;
-  try { const u = new URL(APP_ORIGIN); if (u.protocol !== "https:" || u.origin !== APP_ORIGIN) return null; } catch { return null; }
-  return {origin:APP_ORIGIN,owner:ALLOWED_GITHUB_USER_ID,clientId:GITHUB_CLIENT_ID,clientSecret:GITHUB_CLIENT_SECRET,secret:AUTH_SECRET};
+  const { BLOG_APP_ORIGIN, BLOG_ALLOWED_GITHUB_USER_ID, BLOG_GITHUB_CLIENT_ID, BLOG_GITHUB_CLIENT_SECRET, BLOG_AUTH_SECRET } = env;
+  if (!BLOG_APP_ORIGIN || !BLOG_ALLOWED_GITHUB_USER_ID || !/^\d+$/.test(BLOG_ALLOWED_GITHUB_USER_ID) || !BLOG_GITHUB_CLIENT_ID || !BLOG_GITHUB_CLIENT_SECRET || !BLOG_AUTH_SECRET || BLOG_AUTH_SECRET.length < 32) return null;
+  try { const u = new URL(BLOG_APP_ORIGIN); if (u.protocol !== "https:" || u.origin !== BLOG_APP_ORIGIN) return null; } catch { return null; }
+  return {origin:BLOG_APP_ORIGIN,owner:BLOG_ALLOWED_GITHUB_USER_ID,clientId:BLOG_GITHUB_CLIENT_ID,clientSecret:BLOG_GITHUB_CLIENT_SECRET,secret:BLOG_AUTH_SECRET};
 }
 const encode = (v: string | Buffer) => Buffer.from(v).toString("base64url");
 export const random = () => randomBytes(32).toString("base64url");
