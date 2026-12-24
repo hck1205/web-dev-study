@@ -8,6 +8,7 @@ import { RECRUITING_NAV } from "@/features/recruiting/registry";
 import { TOPIC_NAV } from "@/features/topics/registry";
 import { NotFound } from "@/common/components/not-found";
 import { THEME_STORAGE_KEY } from "@/common/atoms/theme/constants";
+import { PrivateStudyProvider } from "@/common/private-study/sync";
 import { SITE } from "@/common/config/site";
 
 const NAV_ITEMS = [
@@ -18,6 +19,7 @@ const NAV_ITEMS = [
   { id: "recruiting", label: "채용", href: "/recruiting", children: RECRUITING_NAV },
   { id: "algorithm-lab", label: "알고리즘 테스트", href: "/algorithm-lab", children: [{ id: "algorithm-lab-all", label: "문제 연습 · 모의 테스트", href: "/algorithm-lab" }, { id: "algorithm-lab-scratch", label: "자유 코드 실행", href: "/algorithm-lab/scratch" }] },
   { id: "quiz", label: "퀴즈", href: "/quiz" },
+  { id: "private-study", label: "내 학습", href: "/private-study" },
   { id: "bookmarks", label: "즐겨찾기", href: "/bookmarks" },
 ];
 const files = import.meta.glob<{default: React.ComponentType}>("./app/**/page.tsx");
@@ -42,7 +44,7 @@ function NavigationEffects() {
   return null;
 }
 export function App() {
-  return <AppProviders><Shell navItems={NAV_ITEMS} headerActions={<SearchLauncher />}>
+  return <AppProviders><PrivateStudyProvider><Shell navItems={NAV_ITEMS} headerActions={<SearchLauncher />}>
     <NavigationEffects />
     <Suspense fallback={<p role="status" style={{ padding: "24px" }}>불러오는 중…</p>}>
       <Routes>
@@ -51,5 +53,5 @@ export function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Suspense>
-  </Shell></AppProviders>;
+  </Shell></PrivateStudyProvider></AppProviders>;
 }
