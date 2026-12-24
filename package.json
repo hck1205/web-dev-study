@@ -5,7 +5,7 @@
   "packageManager": "pnpm@10.28.0",
   "scripts": {
     "dev": "node scripts/content-index.cjs && node scripts/knowledge-index.cjs && node scripts/compile-content.mjs && node scripts/algorithm-index.mjs && vite",
-    "build": "node scripts/content-index.cjs && node scripts/knowledge-index.cjs && node scripts/compile-content.mjs && node scripts/algorithm-index.mjs && tsc --noEmit && vite build && node scripts/static-pages.mjs",
+    "build": "node scripts/bundle-private-study.mjs --check && node scripts/content-index.cjs && node scripts/knowledge-index.cjs && node scripts/compile-content.mjs && node scripts/algorithm-index.mjs && tsc --noEmit && vite build && node scripts/static-pages.mjs",
     "content:index": "node scripts/content-index.cjs",
     "start": "vite preview",
     "typecheck": "node scripts/knowledge-index.cjs && tsc --noEmit",
@@ -16,7 +16,9 @@
     "test:static": "node --test scripts/static-build.test.mjs",
     "algorithm:index": "node scripts/algorithm-index.mjs",
     "algorithm:test": "node --test scripts/algorithm.test.mjs",
-    "private-study:test": "node --experimental-strip-types --test scripts/private-study.test.mjs"
+    "private-study:test": "node --experimental-strip-types --test scripts/private-study.test.mjs",
+    "private-study:bundle": "node scripts/bundle-private-study.mjs",
+    "private-study:runtime:test": "node --no-experimental-detect-module --test scripts/private-study-runtime.test.mjs"
   },
   "dependencies": {
     "@codemirror/lang-javascript": "^6.2.5",

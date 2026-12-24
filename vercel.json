@@ -92,7 +92,7 @@
     }
   ],
   "functions": {
-    "api/private-study.ts": {
+    "api/private-study.mjs": {
       "includeFiles": "src/features/recruiting/registry/jobs.json"
     }
   }
