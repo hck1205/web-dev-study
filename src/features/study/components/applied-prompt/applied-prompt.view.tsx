@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/common/routing/link";
 import { Button } from "@/common/design-system";
 import { useAppliedPrompt } from "./applied-prompt";
 import { Actions, Links, Points, Prompt, Root, TextArea } from "./applied-prompt.styled";

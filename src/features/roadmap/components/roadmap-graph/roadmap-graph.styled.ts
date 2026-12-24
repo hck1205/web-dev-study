@@ -1,6 +1,6 @@
 import { css, keyframes } from "@emotion/react";
 import styled from "@emotion/styled";
-import Link from "next/link";
+import Link from "@/common/routing/link";
 import { anim, color, font, motion, radius, shadow, space } from "@/common/design-system";
 import { media } from "@/common/styles/breakpoints";
 import { omitProps } from "@/common/styles/omit-props";

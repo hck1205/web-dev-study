@@ -1,5 +1,5 @@
 import styled from "@emotion/styled";
-import Link from "next/link";
+import Link from "@/common/routing/link";
 import { anim, color, font, motion, radius, space } from "@/common/design-system";
 import { omitProps } from "@/common/styles/omit-props";
 

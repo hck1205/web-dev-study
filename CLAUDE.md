@@ -1,7 +1,9 @@
 # web-dev-study — 코드 컨벤션
 
-웹 개발, 네트워크, 인프라, 알고리즘 등 CS 전반을 공부하는 Next.js 프로젝트.
-Stack: Next.js (App Router) · React · TypeScript · MDX · Emotion · Jotai · Axios · TanStack Query · pnpm
+> 빌드 스택은 Vite 8 + React Router 7로 전환했다. 기존 Next.js 전용 설명은 역사적 맥락이며, 신규 기능은 `src/app-vite.tsx` 라우팅, `src/common/routing` 링크/훅, 정적 콘텐츠 빌드 기준으로 작성한다.
+
+웹 개발, 네트워크, 인프라, 알고리즘 등 CS 전반을 공부하는 Vite + React 프로젝트.
+Stack: Vite 8 (Rolldown) · React Router 7 · React · TypeScript · MDX · Emotion · Jotai · Axios · TanStack Query · pnpm
 
 코드를 작성·수정할 때 아래 규칙을 항상 유지한다. 클린 코드를 지향하고, 반복되는 것은 `common`으로 공용화·모듈화한다.
 

@@ -21,7 +21,7 @@ self.addEventListener("activate", (event) => {
 });
 
 const isStatic = (url) =>
-  url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/") || /\.(woff2?|png|svg|ico)$/.test(url.pathname);
+  url.pathname.startsWith("/assets/") || url.pathname.startsWith("/icons/") || /\.(woff2?|png|svg|ico)$/.test(url.pathname);
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;

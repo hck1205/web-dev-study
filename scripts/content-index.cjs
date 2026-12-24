@@ -70,9 +70,10 @@ for (const post of posts) {
   const prose = proseOf(post.file.source);
   const links = post.file.links.filter((target) => known.has(target));
   const mentions = [];
+  const seen = new Set([post.slug, ...links]);
   for (const entry of keywordEntries) {
-    if (entry.slug === post.slug || links.includes(entry.slug) || mentions.includes(entry.slug)) continue;
-    if (entry.pattern.test(prose)) mentions.push(entry.slug);
+    if (seen.has(entry.slug) || !prose.includes(entry.keyword)) continue;
+    if (entry.pattern.test(prose)) { mentions.push(entry.slug); seen.add(entry.slug); }
   }
   relations[post.slug] = { links, mentions };
 }

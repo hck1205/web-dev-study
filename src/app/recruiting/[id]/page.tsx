@@ -1,6 +1,6 @@
 "use client";
-import { useParams } from "next/navigation";
-import Link from "next/link";
+import { useParams } from "@/common/routing/navigation";
+import Link from "@/common/routing/link";
 import { Container, PageHeader } from "@/common/design-system";
 import { getJob } from "@/features/recruiting/registry";
 import { JobRoadmap } from "@/features/recruiting/components/job-roadmap";

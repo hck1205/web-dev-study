@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/common/routing/link";
 import { Container, EmptyState, PageHeader } from "@/common/design-system";
 import { Links } from "./not-found.styled";
 

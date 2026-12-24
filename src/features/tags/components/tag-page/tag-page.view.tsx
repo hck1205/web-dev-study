@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/common/routing/link";
 import { Container, PageHeader } from "@/common/design-system";
 import { PostItemList } from "@/features/posts/components/post-item-list";
 import { useTagPage } from "./tag-page";

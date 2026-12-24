@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/common/routing/navigation";
 import { useState } from "react";
 import type { NavNode } from "./nav-tree.type";
 import { collectTrailIds, isPathActive } from "./nav-tree.utils";

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/common/routing/link";
 import { Button } from "@/common/design-system";
 import { HighlightedSentence } from "../../highlighted-sentence";
 import { SpeakButton } from "../../speak-button";

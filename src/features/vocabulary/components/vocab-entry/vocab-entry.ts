@@ -1,6 +1,6 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import { useParams } from "@/common/routing/navigation";
 import { useState } from "react";
 import { localDate, useGetVocabProgress, wordStatus } from "../../atoms/vocab-progress";
 import { findWord, hasWord, VOCABULARY, vocabHref, type VocabTheme } from "../../registry";

@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/common/routing/link";
 import { Container, PageHeader } from "@/common/design-system";
 import { MATCH_LABEL, STATUS_LABEL } from "../../registry";
 import type { RecruitingJob } from "../../registry";

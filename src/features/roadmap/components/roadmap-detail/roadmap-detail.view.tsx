@@ -1,7 +1,7 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import Link from "next/link";
+import { lazy, Suspense } from "react";
+import Link from "@/common/routing/link";
 import { Badge, Container, EmptyState, PageHeader, ResultMark } from "@/common/design-system";
 import { CrumbLinks } from "@/common/components/crumb-links";
 import { ProgressBar } from "../progress-bar";
@@ -24,7 +24,7 @@ import {
 } from "./roadmap-detail.styled";
 
 // 관문 퀴즈는 문제 전체를 싣는다. 로드맵 목록만 볼 때는 내려받지 않게 따로 떼어 둔다.
-const CheckpointQuiz = dynamic(() => import("../checkpoint-quiz").then((module) => module.CheckpointQuiz), { ssr: false });
+const CheckpointQuiz = lazy(() => import("../checkpoint-quiz").then((module) => ({ default: module.CheckpointQuiz })));
 
 const TIER_TONES = { 1: "accent", 2: "info", 3: "neutral" } as const;
 

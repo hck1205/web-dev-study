@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/common/routing/link";
 import type { CSSProperties } from "react";
 import { Button, ResultMark } from "@/common/design-system";
 import { questionHref } from "../../../registry/utils";

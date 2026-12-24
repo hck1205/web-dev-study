@@ -1,6 +1,6 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import { useParams } from "@/common/routing/navigation";
 import { useMemo } from "react";
 import { useGetStudyProgress } from "../../atoms/study-progress";
 import { courseStats, incomingCourses } from "../../hooks/use-roadmap-stats";

@@ -1,6 +1,6 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import { useParams } from "@/common/routing/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { findTopicByKey, topicCrumbs, topicKey } from "@/features/topics/registry";
 import { useQuizRunner } from "../../hooks/use-quiz-runner";

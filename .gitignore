@@ -14,3 +14,10 @@ src/features/knowledge/registry/roles.generated.json
 
 # Full catalog is a generated public asset, never part of the JS module graph.
 /public/knowledge/atoms.json
+dist/
+.cache/
+public/content/
+public/manifest.webmanifest
+public/sitemap.xml
+public/robots.txt
+src/features/knowledge/registry/roles.generated.ts
