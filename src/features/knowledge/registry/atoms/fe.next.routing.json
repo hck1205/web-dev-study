@@ -1,0 +1,20 @@
+{
+  "id": "fe.next.routing",
+  "title": "Next.js App Router 경계",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "Next.js",
+    "routing"
+  ],
+  "requires": [
+    "react.render.commit"
+  ],
+  "source": {
+    "slug": "nextjs-app-router-routing",
+    "href": "/posts/nextjs-app-router-routing"
+  },
+  "summary": "라우트 구조와 레이아웃 경계를 이해한다.",
+  "outcome": "상태 유지가 필요한 하위 라우팅을 구현한다."
+}

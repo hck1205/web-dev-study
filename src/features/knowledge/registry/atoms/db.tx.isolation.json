@@ -1,0 +1,20 @@
+{
+  "id": "db.tx.isolation",
+  "title": "트랜잭션 격리",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "transaction",
+    "consistency"
+  ],
+  "requires": [
+    "db.sql.model"
+  ],
+  "source": {
+    "slug": "db-transaction-isolation",
+    "href": "/posts/db-transaction-isolation"
+  },
+  "summary": "격리 수준별 동시성 현상과 비용을 설명한다.",
+  "outcome": "동시 재고 변경의 정합성 시나리오를 설계한다."
+}

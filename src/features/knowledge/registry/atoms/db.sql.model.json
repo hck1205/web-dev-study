@@ -1,0 +1,20 @@
+{
+  "id": "db.sql.model",
+  "title": "SQL 관계형 데이터 모델",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "SQL",
+    "RDBMS",
+    "Oracle",
+    "PostgreSQL"
+  ],
+  "requires": [],
+  "source": {
+    "slug": "sql-joins-in-practice",
+    "href": "/posts/sql-joins-in-practice"
+  },
+  "summary": "관계형 조인과 중복 데이터 문제를 이해한다.",
+  "outcome": "주문과 상품 데이터 조회를 작성하고 결과 정확성을 검증한다."
+}

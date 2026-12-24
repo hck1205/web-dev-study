@@ -1,0 +1,21 @@
+{
+  "id": "api.realtime.ws",
+  "title": "WebSocket 세션과 재연결",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "WebSocket",
+    "realtime",
+    "chat"
+  ],
+  "requires": [
+    "api.rest.contract"
+  ],
+  "source": {
+    "slug": "websocket-deep-dive",
+    "href": "/posts/websocket-deep-dive"
+  },
+  "summary": "양방향 연결의 수명과 재연결 문제를 설명한다.",
+  "outcome": "메시지 순서와 재연결에 대한 테스트를 설계한다."
+}

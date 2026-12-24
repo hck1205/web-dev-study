@@ -1,0 +1,20 @@
+{
+  "id": "data.batch",
+  "title": "배치 처리와 재실행",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "batch",
+    "Spring Batch"
+  ],
+  "requires": [
+    "data.pipeline"
+  ],
+  "source": {
+    "slug": "batch-processing",
+    "href": "/posts/batch-processing"
+  },
+  "summary": "배치의 처리량과 재실행 조건을 이해한다.",
+  "outcome": "중단 이후 재처리할 수 있는 배치 흐름을 설계한다."
+}

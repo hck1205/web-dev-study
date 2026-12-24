@@ -36,3 +36,9 @@ pnpm typecheck
 - src/features/knowledge/registry/atoms/: 한 파일에 하나의 검토된 지식.
 - src/features/knowledge/registry/roles/: 공고/목표별 로드맵. 기존 글은 복제하지 않는다.
 - `pnpm knowledge:index`로 MDX 섹션과 심화 실습 후보를 갱신하고 `pnpm knowledge:test`로 그래프 및 조합을 검증한다.
+
+## 채용 로드맵
+
+- /recruiting: 회사별 공고·마감 상태 목록 및 직무별 조합 로드맵.
+- [채용 로드맵 운영 가이드](docs/recruiting-roadmaps.md)
+- jobs.json에서 공고와 요구사항을 업데이트하면 기존 지식 그래프와 /knowledge 편집기에 자동 연결된다.

@@ -1,0 +1,23 @@
+{
+  "id": "fe.next.cache",
+  "title": "Next.js 캐시와 재검증",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "Next.js",
+    "SSR",
+    "ISR",
+    "cache"
+  ],
+  "requires": [
+    "fe.next.routing",
+    "http.cache.validation"
+  ],
+  "source": {
+    "slug": "nextjs-caching-layers",
+    "href": "/posts/nextjs-caching-layers"
+  },
+  "summary": "캐시 단계와 무효화 기준을 구분한다.",
+  "outcome": "갱신 빈도가 다른 데이터의 캐시 정책을 설계한다."
+}

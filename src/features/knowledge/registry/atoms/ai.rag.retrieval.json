@@ -1,0 +1,22 @@
+{
+  "id": "ai.rag.retrieval",
+  "title": "RAG 검색과 근거 품질",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "RAG",
+    "VectorDB",
+    "retrieval"
+  ],
+  "requires": [
+    "ai.llm.api",
+    "data.pipeline"
+  ],
+  "source": {
+    "slug": "rag-retrieval-quality",
+    "href": "/posts/rag-retrieval-quality"
+  },
+  "summary": "검색 실패와 생성 오류를 구분하여 개선한다.",
+  "outcome": "질문별 검색 근거와 답변의 적합성을 평가한다."
+}

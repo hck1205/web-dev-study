@@ -82,11 +82,14 @@ if (require.main === module) {
   const registry = path.join(root, "src/features/knowledge/registry");
   const readDirectory = name => fs.readdirSync(path.join(registry, name)).filter(file => file.endsWith(".json")).sort().map(file => JSON.parse(fs.readFileSync(path.join(registry, name, file), "utf8")));
   const reviewed = readDirectory("atoms");
-  const roles = readDirectory("roles");
+  const jobs = require(path.join(root, "src/features/recruiting/registry/jobs.json"));
+  const { validateJobs, toRoadmap } = require(path.join(root, "src/features/recruiting/registry/utils.ts"));
+  const roles = [...readDirectory("roles"), ...jobs.map(toRoadmap)];
   const units = require(path.join(root, "src/features/advanced-study/registry/units.json"));
   const result = generate(root, POSTS, reviewed, units);
   validateGraph(result);
   const ids = new Set(result.map(atom => atom.id));
+  validateJobs(jobs, ids);
   for (const role of roles) {
     if (role.version !== 1 || !Array.isArray(role.requirements) || !Array.isArray(role.targets) || !role.requirementMappings || getRoadmapTargets(role).some(id => !ids.has(id))) throw new Error("Invalid roadmap: " + role.title);
   }

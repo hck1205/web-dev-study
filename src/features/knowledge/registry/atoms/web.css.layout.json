@@ -1,0 +1,20 @@
+{
+  "id": "web.css.layout",
+  "title": "Flex/Grid 레이아웃 선택",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "CSS",
+    "responsive"
+  ],
+  "requires": [
+    "web.html.semantics"
+  ],
+  "source": {
+    "slug": "css-flexbox-grid",
+    "href": "/posts/css-flexbox-grid"
+  },
+  "summary": "1차원과 2차원 레이아웃의 선택 기준을 설명한다.",
+  "outcome": "모바일·데스크톱에서 동일 컴포넌트를 검사한다."
+}

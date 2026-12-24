@@ -8,6 +8,7 @@ import { Shell } from "@/common/components/shell";
 import { AppProviders } from "@/common/providers/app-providers";
 import { SearchLauncher } from "@/features/search/components/search-launcher";
 import { COURSE_NAV } from "@/features/roadmap/registry";
+import { RECRUITING_NAV } from "@/features/recruiting/registry";
 import { TOPIC_NAV } from "@/features/topics/registry";
 
 export const metadata: Metadata = {
@@ -33,6 +34,7 @@ const NAV_ITEMS = [
     { id: "advanced-study", label: "심화 학습", href: "/advanced-study" },
   ] },
   { id: "roadmap", label: "로드맵", href: "/roadmap", children: [{ id: "knowledge", label: "지식 기반 로드맵", href: "/knowledge" }, ...COURSE_NAV] },
+  { id: "recruiting", label: "채용", href: "/recruiting", children: RECRUITING_NAV },
   { id: "quiz", label: "퀴즈", href: "/quiz" },
   { id: "bookmarks", label: "즐겨찾기", href: "/bookmarks" },
 ];

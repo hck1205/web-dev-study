@@ -1,0 +1,21 @@
+{
+  "id": "ai.multimodal",
+  "title": "멀티모달 모델 활용",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "image AI",
+    "multimodal",
+    "vision"
+  ],
+  "requires": [
+    "ai.llm.api"
+  ],
+  "source": {
+    "slug": "multimodal-llm-apps",
+    "href": "/posts/multimodal-llm-apps"
+  },
+  "summary": "이미지·텍스트 입력의 제약과 평가 필요성을 구분한다.",
+  "outcome": "실제 입력과 오류 기준을 포함한 PoC를 작성한다."
+}

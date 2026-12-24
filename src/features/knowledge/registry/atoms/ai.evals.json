@@ -1,0 +1,21 @@
+{
+  "id": "ai.evals",
+  "title": "LLM 평가와 회귀 검증",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "evaluation",
+    "LLMOps",
+    "AI QA"
+  ],
+  "requires": [
+    "ai.llm.api"
+  ],
+  "source": {
+    "slug": "llm-evals",
+    "href": "/posts/llm-evals"
+  },
+  "summary": "대표 평가 집합과 측정 기준을 이해한다.",
+  "outcome": "실패 유형별 평가 사례와 회귀 기준을 작성한다."
+}

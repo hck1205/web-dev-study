@@ -47,3 +47,27 @@ test("advanced study tasks can be composed as independently referenced practice 
   assert.equal(rows[0].kind,"practice");
   assert.deepEqual(rows[0].relatedPosts,["p"]);
 });
+
+import { getJobStatus, toRoadmap, validateJobs } from "../src/features/recruiting/registry/utils.ts";
+import { readFileSync, readdirSync } from "node:fs";
+const jobs = JSON.parse(readFileSync(new URL("../src/features/recruiting/registry/jobs.json", import.meta.url), "utf8"));
+const atomDir = new URL("../src/features/knowledge/registry/atoms/", import.meta.url);
+const curated = readdirSync(atomDir).filter(name => name.endsWith(".json")).map(name => JSON.parse(readFileSync(new URL(name, atomDir), "utf8")));
+test("every recruiting record maps to valid curated atoms and composes a roadmap", () => {
+  validateGraph(curated);
+  validateJobs(jobs, new Set(curated.map(atom => atom.id)));
+  for (const job of jobs) {
+    const plan = composeRoadmap(curated, getRoadmapTargets(toRoadmap(job)));
+    assert.ok(plan.length > 0, job.id);
+    assert.equal(new Set(plan.map(x=>x.atom.id)).size, plan.length);
+  }
+});
+test("deadline expiry uses exact KST timestamp; unknown and unresolved remain separate", () => {
+  const job = jobs.find(x=>x.id==="naver-healthcare-fe");
+  assert.equal(getJobStatus(job, Date.parse("2027-01-31T09:59:59+09:00")), "scheduled");
+  assert.equal(getJobStatus(job, Date.parse("2027-01-31T10:00:00+09:00")), "closed");
+  assert.equal(getJobStatus(jobs.find(x=>x.id==="sk-digital-twin"), 0), "closed");
+  assert.equal(getJobStatus(jobs.find(x=>x.id==="tesla-study-archive"), Date.now()), "archive");
+  assert.equal(getJobStatus(jobs.find(x=>x.id==="apple-bpr-fe"), Date.now()), "unknown");
+  assert.equal(getJobStatus(jobs.find(x=>x.id==="cj-axlab-fe"), Date.now()), "rolling");
+});

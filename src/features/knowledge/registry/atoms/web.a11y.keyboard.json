@@ -1,0 +1,20 @@
+{
+  "id": "web.a11y.keyboard",
+  "title": "키보드 접근성과 포커스",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "a11y",
+    "접근성"
+  ],
+  "requires": [
+    "web.html.semantics"
+  ],
+  "source": {
+    "slug": "web-accessibility",
+    "href": "/posts/web-accessibility"
+  },
+  "summary": "키보드 조작, 포커스 순서와 접근 가능한 이름을 설명한다.",
+  "outcome": "모달 열기/닫기와 포커스 복원을 점검한다."
+}

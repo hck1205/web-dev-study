@@ -1,0 +1,21 @@
+{
+  "id": "distributed.retry.idempotency",
+  "title": "멱등성과 재시도",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "idempotency",
+    "retry",
+    "payment"
+  ],
+  "requires": [
+    "api.rest.contract"
+  ],
+  "source": {
+    "slug": "idempotency-key",
+    "href": "/posts/idempotency-key"
+  },
+  "summary": "중복 요청으로 생기는 부작용을 방지한다.",
+  "outcome": "결제 또는 주문 API의 중복 요청 시나리오를 검증한다."
+}

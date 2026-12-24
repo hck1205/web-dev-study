@@ -1,0 +1,21 @@
+{
+  "id": "be.spring.mvc",
+  "title": "Spring MVC 요청 처리",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "Java",
+    "Spring",
+    "Spring Boot"
+  ],
+  "requires": [
+    "api.rest.contract"
+  ],
+  "source": {
+    "slug": "spring-mvc-request-lifecycle",
+    "href": "/posts/spring-mvc-request-lifecycle"
+  },
+  "summary": "요청 처리 계층과 예외 전달 방식을 이해한다.",
+  "outcome": "컨트롤러·서비스·저장소 책임을 분리한 설계를 작성한다."
+}

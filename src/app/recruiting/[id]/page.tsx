@@ -1,0 +1,13 @@
+"use client";
+import { useParams } from "next/navigation";
+import Link from "next/link";
+import { Container, PageHeader } from "@/common/design-system";
+import { getJob } from "@/features/recruiting/registry";
+import { JobRoadmap } from "@/features/recruiting/components/job-roadmap";
+
+export default function RecruitingDetailPage() {
+  const { id } = useParams<{ id: string }>();
+  const job = getJob(id);
+  if (!job) return <Container size="narrow"><PageHeader title="공고를 찾을 수 없음" /><Link href="/recruiting">전체 공고</Link></Container>;
+  return <JobRoadmap key={job.id} job={job} />;
+}

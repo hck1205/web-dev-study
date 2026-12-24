@@ -1,0 +1,21 @@
+{
+  "id": "ai.coding.workflow",
+  "title": "AI 코딩 도구 검증 워크플로",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "coding agents",
+    "Claude Code",
+    "Codex"
+  ],
+  "requires": [
+    "ops.cicd"
+  ],
+  "source": {
+    "slug": "ai-coding-agents",
+    "href": "/posts/ai-coding-agents"
+  },
+  "summary": "생성 코드의 검증·리뷰·재현성 책임을 구분한다.",
+  "outcome": "에이전트 작업에 테스트와 리뷰 가드를 적용한다."
+}

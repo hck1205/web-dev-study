@@ -1,0 +1,21 @@
+{
+  "id": "data.quality",
+  "title": "데이터 품질 검사",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "data quality",
+    "dataset",
+    "training data"
+  ],
+  "requires": [
+    "data.pipeline"
+  ],
+  "source": {
+    "slug": "data-quality-checks",
+    "href": "/posts/data-quality-checks"
+  },
+  "summary": "누락·중복·형식·일관성 검증 기준을 정의한다.",
+  "outcome": "샘플 데이터에서 오류를 분류하고 품질 지표를 정의한다."
+}

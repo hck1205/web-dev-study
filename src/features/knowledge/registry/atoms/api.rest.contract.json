@@ -1,0 +1,19 @@
+{
+  "id": "api.rest.contract",
+  "title": "REST API 계약",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "REST",
+    "API",
+    "BFF"
+  ],
+  "requires": [],
+  "source": {
+    "slug": "rest-api-design",
+    "href": "/posts/rest-api-design"
+  },
+  "summary": "리소스·메서드·응답 및 오류 계약을 구분한다.",
+  "outcome": "페이지네이션과 실패 응답을 갖춘 API를 설계한다."
+}

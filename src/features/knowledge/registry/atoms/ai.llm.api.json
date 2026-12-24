@@ -1,0 +1,20 @@
+{
+  "id": "ai.llm.api",
+  "title": "LLM API 연동",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "LLM",
+    "GenAI"
+  ],
+  "requires": [
+    "api.rest.contract"
+  ],
+  "source": {
+    "slug": "llm-api-integration",
+    "href": "/posts/llm-api-integration"
+  },
+  "summary": "모델 호출의 입력·출력·오류와 비용을 고려한다.",
+  "outcome": "타임아웃과 검증을 갖춘 모델 호출 서비스를 설계한다."
+}

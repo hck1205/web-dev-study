@@ -1,0 +1,21 @@
+{
+  "id": "fe.state.ownership",
+  "title": "프론트엔드 상태 소유권",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "state management",
+    "Redux",
+    "Zustand"
+  ],
+  "requires": [
+    "react.state.snapshot"
+  ],
+  "source": {
+    "slug": "frontend-state-architecture",
+    "href": "/posts/frontend-state-architecture"
+  },
+  "summary": "서버 상태, 로컬 상태, 공유 상태를 분리한다.",
+  "outcome": "중복 상태와 갱신 경합을 제거한 상태 모델을 작성한다."
+}
