@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "title": "시니어 프론트엔드 기본 예시",
+  "company": "",
+  "sourceUrl": "",
+  "requirements": [
+    "React",
+    "TypeScript",
+    "성능 최적화",
+    "HTTP"
+  ],
+  "targets": [],
+  "requirementMappings": {
+    "React": [
+      "react.effects.sync",
+      "react.concurrent.transition"
+    ],
+    "TypeScript": [
+      "ts.react.props"
+    ],
+    "성능 최적화": [
+      "web.metrics.vitals"
+    ],
+    "HTTP": [
+      "http.cache.validation"
+    ]
+  }
+}

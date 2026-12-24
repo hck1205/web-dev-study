@@ -7,3 +7,7 @@ next-env.d.ts
 !.env.example
 .vercel
 .DS_Store
+
+# Generated from MDX during prebuild / predev
+src/features/knowledge/registry/atoms.generated.json
+src/features/knowledge/registry/roles.generated.json

@@ -1,0 +1,20 @@
+{
+  "id": "ts.react.props",
+  "title": "TypeScript와 React 타입 모델링",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "programming/frontend/typescript",
+  "aliases": [
+    "TypeScript",
+    "TS",
+    "React",
+    "타입스크립트"
+  ],
+  "requires": [],
+  "source": {
+    "slug": "typescript-in-react",
+    "href": "/posts/typescript-in-react"
+  },
+  "summary": "컴포넌트의 props 및 상태 타입을 모델링하고 타입으로 잘못된 사용을 방지한다.",
+  "outcome": "서로 배타적인 props를 판별 유니온으로 표현한다."
+}

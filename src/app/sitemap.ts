@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const url = (path: string) => `${base}${path}`;
   const latest = POSTS.map((post) => post.date).sort().at(-1);
 
-  const fixed = ["/", "/posts", "/topics", "/tags", "/roadmap", "/quiz", "/study", "/advanced-study", "/map", "/vocabulary", "/vocabulary/study"].map(
+  const fixed = ["/", "/posts", "/topics", "/tags", "/roadmap", "/quiz", "/study", "/advanced-study", "/knowledge", "/map", "/vocabulary", "/vocabulary/study"].map(
     (path) => ({ url: url(path), lastModified: latest }),
   );
   const posts = POSTS.map((post) => ({ url: url(postHref(post.slug)), lastModified: post.date }));

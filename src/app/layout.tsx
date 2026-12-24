@@ -32,7 +32,7 @@ const NAV_ITEMS = [
     { id: "today-study", label: "오늘 할 일", href: "/study" },
     { id: "advanced-study", label: "심화 학습", href: "/advanced-study" },
   ] },
-  { id: "roadmap", label: "로드맵", href: "/roadmap", children: COURSE_NAV },
+  { id: "roadmap", label: "로드맵", href: "/roadmap", children: [{ id: "knowledge", label: "지식 기반 로드맵", href: "/knowledge" }, ...COURSE_NAV] },
   { id: "quiz", label: "퀴즈", href: "/quiz" },
   { id: "bookmarks", label: "즐겨찾기", href: "/bookmarks" },
 ];

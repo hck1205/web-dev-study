@@ -1,0 +1,22 @@
+{
+  "id": "react.effects.sync",
+  "title": "Effect의 외부 시스템 동기화",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "programming/frontend/react",
+  "aliases": [
+    "React",
+    "useEffect",
+    "effects",
+    "hooks"
+  ],
+  "requires": [
+    "react.state.snapshot"
+  ],
+  "source": {
+    "slug": "react-useeffect",
+    "href": "/posts/react-useeffect"
+  },
+  "summary": "Effect를 외부 시스템과의 동기화로 이해하고 정리 함수의 역할을 구분한다.",
+  "outcome": "구독 연결 및 해제의 생명주기를 설명하고 불필요한 Effect 하나를 제거한다."
+}

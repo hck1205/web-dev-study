@@ -1,0 +1,23 @@
+{
+  "id": "react.concurrent.transition",
+  "title": "React transition과 우선순위",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "programming/frontend/react",
+  "aliases": [
+    "React",
+    "concurrent",
+    "transition",
+    "useTransition",
+    "프론트엔드 성능"
+  ],
+  "requires": [
+    "react.render.commit"
+  ],
+  "source": {
+    "slug": "react-concurrent-transitions",
+    "href": "/posts/react-concurrent-transitions"
+  },
+  "summary": "긴 렌더링 작업과 긴급한 입력 갱신의 우선순위 차이를 이해한다.",
+  "outcome": "느린 목록 필터와 입력 필드에서 transition 적용 전후를 비교한다."
+}

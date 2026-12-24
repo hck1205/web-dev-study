@@ -1,0 +1,25 @@
+{
+  "id": "web.metrics.vitals",
+  "title": "Core Web Vitals 측정",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "programming/frontend/performance",
+  "aliases": [
+    "LCP",
+    "INP",
+    "CLS",
+    "Core Web Vitals",
+    "성능 최적화",
+    "web performance",
+    "RUM"
+  ],
+  "requires": [
+    "web.render.pipeline"
+  ],
+  "source": {
+    "slug": "core-web-vitals",
+    "href": "/posts/core-web-vitals"
+  },
+  "summary": "LCP, INP, CLS가 각각 측정하는 사용자 경험과 현장 데이터 및 실험실 데이터의 차이를 설명한다.",
+  "outcome": "보고서에서 병목 지표를 하나 선택해 개선 전후 측정 계획을 작성한다."
+}

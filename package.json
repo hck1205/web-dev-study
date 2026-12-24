@@ -6,10 +6,14 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "prebuild": "node scripts/content-index.cjs",
+    "prebuild": "node scripts/content-index.cjs && node scripts/knowledge-index.cjs",
     "content:index": "node scripts/content-index.cjs",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "predev": "node scripts/knowledge-index.cjs",
+    "pretypecheck": "node scripts/knowledge-index.cjs",
+    "knowledge:index": "node scripts/knowledge-index.cjs",
+    "knowledge:test": "node --test scripts/knowledge.test.mjs"
   },
   "dependencies": {
     "@codemirror/lang-javascript": "^6.2.5",

@@ -1,0 +1,24 @@
+{
+  "id": "web.render.pipeline",
+  "title": "브라우저 렌더링 파이프라인",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "programming/frontend/performance",
+  "aliases": [
+    "browser rendering",
+    "DOM",
+    "CSSOM",
+    "layout",
+    "paint",
+    "렌더링"
+  ],
+  "requires": [
+    "js.event-loop"
+  ],
+  "source": {
+    "slug": "browser-rendering-pipeline",
+    "href": "/posts/browser-rendering-pipeline"
+  },
+  "summary": "HTML 파싱에서 스타일, 레이아웃, 페인트, 합성까지의 역할을 구분한다.",
+  "outcome": "DevTools Performance 기록에서 레이아웃과 페인트를 구별한다."
+}
