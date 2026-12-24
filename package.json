@@ -4,14 +4,11 @@
   "private": true,
   "packageManager": "pnpm@10.28.0",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "prebuild": "node scripts/content-index.cjs && node scripts/knowledge-index.cjs",
+    "dev": "node scripts/knowledge-index.cjs && next dev",
+    "build": "node scripts/content-index.cjs && node scripts/knowledge-index.cjs && next build",
     "content:index": "node scripts/content-index.cjs",
     "start": "next start",
-    "typecheck": "tsc --noEmit",
-    "predev": "node scripts/knowledge-index.cjs",
-    "pretypecheck": "node scripts/knowledge-index.cjs",
+    "typecheck": "node scripts/knowledge-index.cjs && tsc --noEmit",
     "knowledge:index": "node scripts/knowledge-index.cjs",
     "knowledge:test": "node --test scripts/knowledge.test.mjs"
   },
