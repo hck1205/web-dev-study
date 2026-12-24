@@ -103,7 +103,7 @@ if (require.main === module) {
   }
   validateJobs(jobs, new Set(reviewed.map(atom => atom.id)));
   writeCatalog(root, registry, result, reviewed);
-  fs.writeFileSync(path.join(registry, "roles.generated.ts"), 'import type { KnowledgeRoadmap } from "./types";\nexport const ROLE_EXAMPLES: KnowledgeRoadmap[] = ' + JSON.stringify(roles) + ";\n");
+  fs.writeFileSync(path.join(registry, "roles.generated.ts"), 'import type { KnowledgeRoadmap } from "./types";\nexport const ROLE_EXAMPLES: KnowledgeRoadmap[] = ' + JSON.stringify(readDirectory("roles")) + ";\n");
   console.log("Knowledge: " + POSTS.length + " posts, " + result.length + " atoms (" + reviewed.length + " reviewed)");
 }
 module.exports = { sections, candidatesFor, practiceCandidates, generate, writeCatalog };

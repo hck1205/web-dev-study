@@ -1,6 +1,7 @@
-import { config, cookie, setCookie, sign, verify, random, challenge, ownerSession, sessionName, stateName } from "./private-auth.ts";
+import { config, cookie, setCookie, sign, verify, random, challenge, ownerSession, sessionName, stateName, safeReturnTo } from "./private-auth.ts";
 import { database, type StudyStore } from "./private-db.ts";
 import { validSnapshot, MAX_BYTES } from "../src/common/private-study/keys.ts";
+import jobs from "../src/features/recruiting/registry/jobs.json" with { type: "json" };
 const security={"Cache-Control":"private, no-store, max-age=0","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer"};
 const json=(data:unknown,status=200)=>Response.json(data,{status,headers:security});
 function redirect(location:string,cookies:string[]=[]){
@@ -26,9 +27,10 @@ export function createHandler(getStore: (url:string)=>StudyStore=database, env:N
       if(request.method==="GET" && action==="status")return json({configured:true,authenticated:ownerSession(request,c)});
       if(request.method==="GET" && action==="login"){
         const state=random(),verifier=random();
+        const returnTo=safeReturnTo(new URL(request.url).searchParams.get("next"));
         const url=new URL("https://github.com/login/oauth/authorize");
         url.search=new URLSearchParams({client_id:c.clientId,redirect_uri:callback,state,code_challenge:challenge(verifier),code_challenge_method:"S256",scope:""}).toString();
-        return redirect(url.toString(),[setCookie(stateName,sign({kind:"oauth",sub:state,verifier,exp:Date.now()+600000},c.secret),600)]);
+        return redirect(url.toString(),[setCookie(stateName,sign({kind:"oauth",sub:state,verifier,returnTo,exp:Date.now()+600000},c.secret),600)]);
       }
       if(request.method==="GET"&&action==="callback"){
         const query=new URL(request.url).searchParams;
@@ -41,11 +43,12 @@ export function createHandler(getStore: (url:string)=>StudyStore=database, env:N
         const identity=await requestFetch("https://api.github.com/user",{headers:{Authorization:"Bearer "+token.access_token,Accept:"application/vnd.github+json","User-Agent":"web-dev-study"},signal:AbortSignal.timeout(10000)});
         const user=await identity.json();
         if(!identity.ok||String(user.id)!==c.owner)return redirect(page+"?auth=denied",[clear]);
-        return redirect(page,[clear,setCookie(sessionName,sign({kind:"session",sub:c.owner,exp:Date.now()+8*3600000},c.secret),28800)]);
+        return redirect(c.origin+safeReturnTo(claims.returnTo),[clear,setCookie(sessionName,sign({kind:"session",sub:c.owner,exp:Date.now()+8*3600000},c.secret),28800)]);
       }
       if(!ownerSession(request,c))return json({error:"unauthorized"},401);
       if(request.method==="POST"&&request.headers.get("origin")!==c.origin)return json({error:"forbidden_origin"},403);
       if(request.method==="POST"&&action==="logout")return new Response(null,{status:204,headers:{...security,"Set-Cookie":setCookie(sessionName,"",0)}});
+      if(request.method==="GET"&&action==="recruiting")return json(jobs);
       if(request.method==="GET"&&action==="snapshot")return json(await getStore(env.BLOG_DATABASE_URL!).read(c.owner));
       if(request.method==="POST"&&action==="snapshot"){
         let body;try{body=await readBody(request);}catch{return json({error:"invalid_body"},400);}

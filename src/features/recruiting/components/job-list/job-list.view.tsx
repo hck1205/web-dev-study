@@ -2,12 +2,12 @@
 import Link from "@/common/routing/link";
 import { Container, PageHeader } from "@/common/design-system";
 import { getJobStatus, jobHref, MATCH_LABEL, STATUS_LABEL } from "../../registry";
-import type { RecruitingStatus } from "../../registry";
+import type { RecruitingJob, RecruitingStatus } from "../../registry";
 import { useJobList } from "./job-list";
 import { Item, Panel, Row, Small, Status } from "../job-ui";
 
-export function JobList() {
-  const s = useJobList();
+export function JobList({ jobs }: { jobs: RecruitingJob[] }) {
+  const s = useJobList(jobs);
   return <Container size="narrow">
     <PageHeader title="채용 로드맵" lead="이전에 조사한 포지션별 요구사항과 재사용 가능한 학습 지식을 연결한다." />
     <Panel>

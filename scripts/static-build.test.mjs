@@ -16,9 +16,11 @@ test("every existing post has independent module and static HTML with canonical 
   }
   assert.equal(readdirSync("dist/content/posts").filter(p=>p.endsWith(".mjs")).length, POSTS.length);
 });
-test("all recruiting routes are in sitemap, all knowledge is emitted outside bundles", () => {
+test("recruiting routes are excluded from sitemap, all knowledge is emitted outside bundles", () => {
   const sitemap = readFileSync("dist/sitemap.xml","utf8");
-  for (const job of jobs) assert.ok(sitemap.includes("/recruiting/"+job.id),job.id);
+  assert.ok(!sitemap.includes("/recruiting"));
+  const chunks = readdirSync("dist/assets").filter(file=>file.endsWith(".js")).map(file=>readFileSync(path.join("dist/assets",file),"utf8")).join("\n");
+  for(const job of jobs) assert.ok(!chunks.includes(JSON.stringify(job.id)),job.id);
   const atoms=JSON.parse(readFileSync("dist/knowledge/atoms.json","utf8"));
   assert.equal(atoms.filter(x=>x.status==="reviewed").length, readdirSync("src/features/knowledge/registry/atoms").filter(p=>p.endsWith(".json")).length);
   assert.ok(atoms.length >= POSTS.length);

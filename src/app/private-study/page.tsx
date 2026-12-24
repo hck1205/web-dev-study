@@ -15,7 +15,7 @@ export default function PrivateStudy(){
   const model=usePrivateStudy();
   useEffect(()=>{document.title="내 학습 기록 · web-dev-study";const robots=document.createElement("meta");robots.name="robots";robots.content="noindex,nofollow";document.head.append(robots);void model.refresh();return()=>robots.remove();},[]);
   const auth=new URLSearchParams(location.search).get("auth");
-  const loggedIn=!["checking","guest","unconfigured"].includes(model.status)&&!!model.remote;
+  const loggedIn=model.authenticated&&!!model.remote;
   let localCount=0;try{localCount=Object.keys(localSnapshot()).length;}catch{}
   return <Panel><h1>내 학습 기록</h1><p className="muted">공개 스터디와 분리된 개인 기록입니다. 지정된 GitHub 계정만 서버에 접근할 수 있습니다.</p>
     <section><h2>{labels[model.status]}</h2>
@@ -23,8 +23,8 @@ export default function PrivateStudy(){
       {auth==="failed"&&<p role="alert">인증 요청이 만료되었거나 실패했습니다. 다시 시도하세요.</p>}
       {model.message&&<p role="status">{model.message}</p>}
       {model.status==="unconfigured"&&<p>Neon 데이터베이스와 GitHub OAuth 환경 변수 설정 후 로그인할 수 있습니다. 기존 브라우저 기록은 계속 사용할 수 있습니다.</p>}
-      {!loggedIn&&model.status!=="checking"&&model.status!=="unconfigured"&&<div className="actions"><a className="action primary" href="/api/private-study?action=login">GitHub 로그인</a></div>}
-      <div className="actions"><button onClick={()=>void model.refresh()} disabled={model.busy||model.status==="saving"}>상태 새로고침</button>{loggedIn&&<button onClick={()=>void model.logout()} disabled={model.busy||model.status==="saving"}>로그아웃</button>}</div>
+      {!model.authenticated&&model.sessionReady&&model.status!=="unconfigured"&&<div className="actions"><a className="action primary" href="/api/private-study?action=login">GitHub 로그인</a></div>}
+      <div className="actions"><button onClick={()=>void model.refresh()} disabled={model.busy||model.status==="saving"}>상태 새로고침</button>{model.authenticated&&<button onClick={()=>void model.logout()} disabled={model.busy||model.status==="saving"}>로그아웃</button>}</div>
     </section>
     {loggedIn&&<section><h2>기기 연결 및 복원</h2><p>이 기기: {localCount}개 기록 · 서버: {Object.keys(model.remote!.data).length}개 기록</p><p className="muted">서버 버전 {model.remote!.revision} · 마지막 저장 {model.remote!.updatedAt?new Date(model.remote!.updatedAt).toLocaleString("ko-KR"):"없음"}</p>
       <p>최초 연결할 때 어느 기록을 사용할지 선택하세요. 연결 후 이 기기의 변경 사항은 약 10초마다 자동 저장됩니다. 다른 기기의 변경 사항을 가져오려면 새로고침 후 복원하세요.</p>

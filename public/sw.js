@@ -28,6 +28,9 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
+  // Never cache authenticated responses, OAuth redirects, or private navigation shells.
+  if (url.pathname.startsWith("/api/") || /^\/(?:recruiting|private-study|login)(?:\/|$)/.test(url.pathname)) return;
+
   if (isStatic(url)) {
     event.respondWith(
       caches.match(request).then(

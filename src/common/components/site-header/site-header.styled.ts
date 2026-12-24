@@ -1,7 +1,6 @@
 import styled from "@emotion/styled";
 import Link from "@/common/routing/link";
 import { color, font, layout, motion, radius, shadow, zIndex } from "@/common/design-system";
-import { media } from "@/common/styles/breakpoints";
 import { omitProps } from "@/common/styles/omit-props";
 
 export const Root = styled.header`
@@ -10,6 +9,7 @@ export const Root = styled.header`
   z-index: ${zIndex.header};
   border-bottom: 1px solid ${color.border};
   background: color-mix(in srgb, ${color.bg} 88%, transparent);
+  > div { max-width: 100rem; }
   backdrop-filter: saturate(180%) blur(12px);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
 `;
@@ -33,6 +33,7 @@ export const Brand = styled(Link)`
   letter-spacing: -0.03em;
   text-decoration: none;
   white-space: nowrap;
+  @media(max-width: 480px){font-size: 0.92rem;min-width:0;overflow:hidden;text-overflow:ellipsis;}
 
   &:hover {
     color: ${color.text};
@@ -43,7 +44,7 @@ export const Brand = styled(Link)`
 export const DesktopNav = styled.nav`
   display: none;
 
-  ${media.desktop} {
+  @media (min-width: 1440px) {
     display: flex;
     gap: 0.25rem;
     margin-right: 0.5rem;
@@ -53,7 +54,7 @@ export const DesktopNav = styled.nav`
 export const MobileOnly = styled.div`
   display: contents;
 
-  ${media.desktop} {
+  @media (min-width: 1440px) {
     display: none;
   }
 `;
@@ -63,7 +64,7 @@ const navItemStyle = `
   gap: 0.25rem;
   align-items: center;
   min-height: 2.75rem;
-  padding: 0 0.875rem;
+  padding: 0 0.5rem;
   border: 0;
   cursor: pointer;
   font-family: inherit;

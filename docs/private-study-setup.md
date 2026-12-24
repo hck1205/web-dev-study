@@ -17,3 +17,7 @@ This first migration uses a PostgreSQL JSONB snapshot table with revision-based 
 Sessions are signed, owner-bound and expire after 8 hours. OAuth uses a signed short-lived state cookie and PKCE. A logout removes the browser session cookie; the browser's local learning records remain. Rotate BLOG_AUTH_SECRET to invalidate all sessions if compromised. API responses are private/no-store, same-origin POST requests are required, and the production origin is pinned. Vercel and Neon account admins with access to the database still have administrative access.
 
 Run `pnpm private-study:test` for mock OAuth/DB authorization tests. Live Neon integration requires the above credentials and migration.
+
+## 로그인 및 비공개 채용
+
+공통 헤더 로그인 또는 `/login`에서 GitHub OAuth를 시작한다. 채용 목록과 상세 경로는 인증 전 렌더링하지 않으며, 공고 데이터는 소유자 인증을 검증한 `/api/private-study?action=recruiting`에서만 반환한다. 공개 지식 로드맵에는 일반 예시만 포함하고 로그인 후 기존 채용 예시를 추가한다. 일반 지식과 글은 공개 상태를 유지한다. 이전 공개 배포 및 저장소에 이미 노출된 자료는 소급하여 비공개가 되지 않는다.

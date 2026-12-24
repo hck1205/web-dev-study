@@ -4,6 +4,9 @@ import { useEffect, useMemo, useState } from "react";
 import { ROLE_EXAMPLES, composeRoadmap, findAtoms, getRoadmapTargets } from "../../registry";
 import type { KnowledgeAtom, KnowledgeRoadmap } from "../../registry";
 
+import { useRecruiting } from "@/common/private-study/recruiting";
+import { toRoadmap } from "@/features/recruiting/registry";
+
 const KEY = "web-dev-study:knowledge-roadmaps:v1";
 const DONE_KEY = "web-dev-study:knowledge-completed:v1";
 const blank = (): KnowledgeRoadmap => ({ version: 1, title: "", company: "", sourceUrl: "", requirements: [], targets: [], requirementMappings: {} });
@@ -19,6 +22,7 @@ function isPlan(value: unknown, atomIds: ReadonlySet<string>): value is Knowledg
 }
 
 export function useRoadmapBuilder(atoms: KnowledgeAtom[]) {
+  const { jobs } = useRecruiting();
   const atomIds = useMemo(() => new Set(atoms.map(atom => atom.id)), [atoms]);
   const [plan, setPlan] = useState<KnowledgeRoadmap>(blank);
   const [saved, setSaved] = useState<KnowledgeRoadmap[]>([]);
@@ -92,5 +96,5 @@ export function useRoadmapBuilder(atoms: KnowledgeAtom[]) {
       load(value); setImportText(""); setMessage("로드맵을 불러왔습니다.");
     } catch { setMessage("JSON 형식 또는 지식 ID가 올바르지 않습니다."); }
   }
-  return { plan, saved, completed, query, setQuery, requirementText, setRequirementText, importText, setImportText, message, roadmap, matches, results, done, field, toggle, toggleMapping, removeTarget, persist, removeSaved, toggleDone, exportPlan, importPlan, load, blank, examples: ROLE_EXAMPLES, atomCount: atoms.length, reviewedCount: atoms.filter(a => a.status === "reviewed").length };
+  return { plan, saved, completed, query, setQuery, requirementText, setRequirementText, importText, setImportText, message, roadmap, matches, results, done, field, toggle, toggleMapping, removeTarget, persist, removeSaved, toggleDone, exportPlan, importPlan, load, blank, examples: [...ROLE_EXAMPLES, ...(jobs ?? []).map(toRoadmap)], atomCount: atoms.length, reviewedCount: atoms.filter(a => a.status === "reviewed").length };
 }

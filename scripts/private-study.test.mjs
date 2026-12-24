@@ -63,3 +63,26 @@ test('unprefixed variables never activate the private API', async()=>{
   assert.equal(response.status,503);
   assert.equal(store.calls,0);
 });
+
+test("recruiting data is only returned to current owner and is never cacheable", async()=>{
+  const store=memory(),handler=createHandler(()=>store,env);
+  for(const cookie of ["",sessionName+"="+session+"x",sessionName+"="+sign({kind:"session",sub:"999",exp:Date.now()+60000},env.BLOG_AUTH_SECRET),sessionName+"="+sign({kind:"session",sub:env.BLOG_ALLOWED_GITHUB_USER_ID,exp:Date.now()-1000},env.BLOG_AUTH_SECRET)]){
+    const r=await handler(req("recruiting",{headers:{cookie}}));
+    assert.equal(r.status,401);assert.deepEqual(await r.json(),{error:"unauthorized"});
+  }
+  const r=await handler(req("recruiting",{headers}));
+  assert.equal(r.status,200);assert.match(r.headers.get("cache-control"),/no-store/);
+  const jobs=await r.json();assert.ok(jobs.length>0);assert.ok(jobs.every(j=>j.id&&j.requirements));
+  assert.equal(store.calls,0);
+});
+test("OAuth only returns to allowlisted recruiting pages",async()=>{
+  const fetcher=async(url)=>Response.json(url.endsWith("access_token")?{access_token:"fake"}:{id:Number(env.BLOG_ALLOWED_GITHUB_USER_ID)});
+  const handler=createHandler(()=>memory(),env,fetcher);
+  for(const [next,expected] of [["/recruiting/test-role","/recruiting/test-role"],["//evil.test","/private-study"],["https://evil.test","/private-study"]]){
+    const login=await handler(req("login&next="+encodeURIComponent(next)));
+    const state=new URL(login.headers.get("location")).searchParams.get("state");
+    const cookie=login.headers.get("set-cookie").split(";")[0];
+    const result=await handler(req("callback&code=fake&state="+state,{headers:{cookie}}));
+    assert.equal(result.headers.get("location"),env.BLOG_APP_ORIGIN+expected);
+  }
+});
