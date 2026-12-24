@@ -1,0 +1,18 @@
+{
+  "id": "ops.container",
+  "title": "Docker 이미지와 실행 환경",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "Docker",
+    "container"
+  ],
+  "requires": [],
+  "source": {
+    "slug": "dockerfile-image-layers",
+    "href": "/posts/dockerfile-image-layers"
+  },
+  "summary": "이미지 레이어와 런타임의 차이를 이해한다.",
+  "outcome": "재현 가능한 서비스 이미지와 빌드 설정을 작성한다."
+}

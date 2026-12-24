@@ -1,0 +1,21 @@
+{
+  "id": "ml.ops",
+  "title": "MLOps 모델 생명주기",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "MLOps",
+    "ML"
+  ],
+  "requires": [
+    "ml.serving",
+    "ops.cicd"
+  ],
+  "source": {
+    "slug": "what-is-mlops",
+    "href": "/posts/what-is-mlops"
+  },
+  "summary": "모델 학습·배포·모니터링의 반복 과정을 설명한다.",
+  "outcome": "모델 버전과 품질 회귀를 추적하는 파이프라인을 작성한다."
+}

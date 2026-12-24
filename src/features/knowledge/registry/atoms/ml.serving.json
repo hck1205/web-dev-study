@@ -1,0 +1,22 @@
+{
+  "id": "ml.serving",
+  "title": "모델 서빙의 운영 경계",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "ML",
+    "model serving",
+    "inference"
+  ],
+  "requires": [
+    "data.pipeline",
+    "ops.observability"
+  ],
+  "source": {
+    "slug": "model-serving",
+    "href": "/posts/model-serving"
+  },
+  "summary": "모델 추론의 지연·처리량·배포 관리 요구를 이해한다.",
+  "outcome": "모델 응답의 지연과 품질을 각각 측정한다."
+}

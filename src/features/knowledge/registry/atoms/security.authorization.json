@@ -1,0 +1,21 @@
+{
+  "id": "security.authorization",
+  "title": "인증과 인가 경계",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "auth",
+    "RBAC",
+    "security"
+  ],
+  "requires": [
+    "api.rest.contract"
+  ],
+  "source": {
+    "slug": "authn-vs-authz",
+    "href": "/posts/authn-vs-authz"
+  },
+  "summary": "신원 확인과 권한 검증의 차이를 이해한다.",
+  "outcome": "리소스별 접근 권한과 오류 처리를 설계한다."
+}

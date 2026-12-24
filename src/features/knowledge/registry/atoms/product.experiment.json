@@ -1,0 +1,19 @@
+{
+  "id": "product.experiment",
+  "title": "제품 지표와 A/B 실험",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "analytics",
+    "experiment",
+    "product"
+  ],
+  "requires": [],
+  "source": {
+    "slug": "ab-testing",
+    "href": "/posts/ab-testing"
+  },
+  "summary": "가설과 실험 지표 및 편향 가능성을 구분한다.",
+  "outcome": "주요 지표와 가드레일 지표를 정의한다."
+}

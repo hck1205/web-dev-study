@@ -1,0 +1,20 @@
+{
+  "id": "api.realtime.sse",
+  "title": "SSE 스트리밍",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "SSE",
+    "streaming"
+  ],
+  "requires": [
+    "api.rest.contract"
+  ],
+  "source": {
+    "slug": "http-streaming-sse",
+    "href": "/posts/http-streaming-sse"
+  },
+  "summary": "서버 단방향 이벤트 전달과 재연결을 설명한다.",
+  "outcome": "진행 상태 스트림과 재연결 규칙을 구현한다."
+}

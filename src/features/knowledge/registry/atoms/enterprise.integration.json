@@ -1,0 +1,23 @@
+{
+  "id": "enterprise.integration",
+  "title": "기업 시스템 통합",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "ERP",
+    "PLM",
+    "integration",
+    "OMS"
+  ],
+  "requires": [
+    "api.rest.contract",
+    "distributed.retry.idempotency"
+  ],
+  "source": {
+    "slug": "enterprise-system-integration",
+    "href": "/posts/enterprise-system-integration"
+  },
+  "summary": "외부 시스템의 계약과 데이터 정합성 및 장애 처리를 설계한다.",
+  "outcome": "연동 장애 시 재처리와 대사 계획을 작성한다."
+}

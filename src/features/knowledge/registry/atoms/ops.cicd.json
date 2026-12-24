@@ -1,0 +1,20 @@
+{
+  "id": "ops.cicd",
+  "title": "CI/CD 검증과 배포",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "CI/CD",
+    "deployment"
+  ],
+  "requires": [
+    "ops.container"
+  ],
+  "source": {
+    "slug": "ci-cd-basics",
+    "href": "/posts/ci-cd-basics"
+  },
+  "summary": "빌드·테스트·배포와 롤백 책임을 구분한다.",
+  "outcome": "실패 시 배포를 차단하는 파이프라인을 설계한다."
+}

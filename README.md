@@ -28,3 +28,17 @@ pnpm typecheck
 폴더 구조와 파일 역할(`{name}.ts` / `.view.tsx` / `.styled.ts` / `.utils.ts` / `.type.ts` / `index.ts`)은 [CLAUDE.md](./CLAUDE.md)를 참고하세요.
 
 배포는 Vercel(Git 연동)을 사용합니다.
+
+## 지식 단위와 채용별 로드맵
+
+- /knowledge: 요구사항별 지식 매핑, 선수 지식 자동 조합, 진도와 JSON 저장/불러오기.
+- 신규 채용 준비 시 [Atomic Knowledge Architecture](docs/atomic-knowledge-architecture.md)를 먼저 참고한다.
+- src/features/knowledge/registry/atoms/: 한 파일에 하나의 검토된 지식.
+- src/features/knowledge/registry/roles/: 공고/목표별 로드맵. 기존 글은 복제하지 않는다.
+- `pnpm knowledge:index`로 MDX 섹션과 심화 실습 후보를 갱신하고 `pnpm knowledge:test`로 그래프 및 조합을 검증한다.
+
+## 채용 로드맵
+
+- /recruiting: 회사별 공고·마감 상태 목록 및 직무별 조합 로드맵.
+- [채용 로드맵 운영 가이드](docs/recruiting-roadmaps.md)
+- jobs.json에서 공고와 요구사항을 업데이트하면 기존 지식 그래프와 /knowledge 편집기에 자동 연결된다.

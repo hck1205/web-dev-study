@@ -1,0 +1,21 @@
+{
+  "id": "data.pipeline",
+  "title": "데이터 수집·처리 생명주기",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "ETL",
+    "data engineering",
+    "pipeline"
+  ],
+  "requires": [
+    "db.sql.model"
+  ],
+  "source": {
+    "slug": "data-engineering-lifecycle",
+    "href": "/posts/data-engineering-lifecycle"
+  },
+  "summary": "수집부터 저장·변환·서빙까지 단계별 책임을 구분한다.",
+  "outcome": "스키마 변경과 실패 재처리까지 포함한 파이프라인을 설계한다."
+}

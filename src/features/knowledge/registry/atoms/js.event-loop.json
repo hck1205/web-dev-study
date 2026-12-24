@@ -1,0 +1,20 @@
+{
+  "id": "js.event-loop",
+  "title": "이벤트 루프와 태스크 큐",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "programming/frontend/javascript/async",
+  "aliases": [
+    "event loop",
+    "JavaScript",
+    "microtask",
+    "이벤트 루프"
+  ],
+  "requires": [],
+  "source": {
+    "slug": "event-loop",
+    "href": "/posts/event-loop"
+  },
+  "summary": "태스크와 마이크로태스크의 실행 순서를 구분하고 긴 작업이 입력을 지연시키는 이유를 설명한다.",
+  "outcome": "Promise와 setTimeout을 섞은 코드의 실행 순서를 예측하고 직접 확인한다."
+}

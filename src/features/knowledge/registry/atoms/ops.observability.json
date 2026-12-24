@@ -1,0 +1,21 @@
+{
+  "id": "ops.observability",
+  "title": "로그·메트릭·트레이스",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "observability",
+    "monitoring",
+    "SRE"
+  ],
+  "requires": [
+    "api.rest.contract"
+  ],
+  "source": {
+    "slug": "observability-basics",
+    "href": "/posts/observability-basics"
+  },
+  "summary": "관측 신호를 통해 장애 원인을 좁힌다.",
+  "outcome": "지연과 오류율에 대한 모니터링 계획을 작성한다."
+}

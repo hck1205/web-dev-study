@@ -1,0 +1,21 @@
+{
+  "id": "fe.testing.strategy",
+  "title": "프론트엔드 테스트 계층",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "testing",
+    "QA",
+    "E2E"
+  ],
+  "requires": [
+    "react.render.commit"
+  ],
+  "source": {
+    "slug": "frontend-testing-strategy",
+    "href": "/posts/frontend-testing-strategy"
+  },
+  "summary": "단위·통합·E2E 검증 책임을 구분한다.",
+  "outcome": "핵심 사용자 플로우의 테스트 전략을 작성한다."
+}

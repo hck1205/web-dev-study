@@ -1,0 +1,20 @@
+{
+  "id": "ops.k8s.deployment",
+  "title": "Kubernetes 배포와 복구",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "Kubernetes",
+    "K8s"
+  ],
+  "requires": [
+    "ops.container"
+  ],
+  "source": {
+    "slug": "k8s-deployment",
+    "href": "/posts/k8s-deployment"
+  },
+  "summary": "Deployment의 선언적 상태와 롤아웃을 설명한다.",
+  "outcome": "롤아웃과 실패 시 복구 절차를 설계한다."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "react.state.snapshot",
+  "title": "React 상태 스냅샷과 배칭",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "programming/frontend/react",
+  "aliases": [
+    "React",
+    "state",
+    "batching",
+    "상태 관리"
+  ],
+  "requires": [
+    "react.render.commit"
+  ],
+  "source": {
+    "slug": "react-state-snapshot-batching",
+    "href": "/posts/react-state-snapshot-batching"
+  },
+  "summary": "한 렌더의 상태 스냅샷과 여러 상태 변경의 배칭을 이해한다.",
+  "outcome": "연속된 상태 갱신에서 함수형 업데이트가 필요한 사례를 재현한다."
+}

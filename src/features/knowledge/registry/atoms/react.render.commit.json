@@ -1,0 +1,23 @@
+{
+  "id": "react.render.commit",
+  "title": "React 렌더와 커밋",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "programming/frontend/react",
+  "aliases": [
+    "React",
+    "Fiber",
+    "render commit",
+    "리액트",
+    "렌더링"
+  ],
+  "requires": [
+    "js.event-loop"
+  ],
+  "source": {
+    "slug": "react-fiber-render-commit",
+    "href": "/posts/react-fiber-render-commit"
+  },
+  "summary": "렌더 단계의 계산과 커밋 단계의 화면 반영을 구분한다.",
+  "outcome": "상태 변경이 렌더를 유발하더라도 모든 DOM이 변경되지는 않는 이유를 설명한다."
+}

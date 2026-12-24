@@ -1,0 +1,20 @@
+{
+  "id": "api.graphql.schema",
+  "title": "GraphQL 스키마와 조회",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "GraphQL",
+    "Apollo"
+  ],
+  "requires": [
+    "api.rest.contract"
+  ],
+  "source": {
+    "slug": "graphql-basics",
+    "href": "/posts/graphql-basics"
+  },
+  "summary": "스키마와 쿼리의 장단점을 REST와 비교한다.",
+  "outcome": "조회 요구에 맞춰 스키마와 요청을 정의한다."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "web.security.tls",
+  "title": "TLS와 HTTPS 연결",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "programming/network/http",
+  "aliases": [
+    "HTTPS",
+    "TLS",
+    "security",
+    "보안"
+  ],
+  "requires": [],
+  "source": {
+    "slug": "https-tls",
+    "href": "/posts/https-tls"
+  },
+  "summary": "HTTPS에서 암호화, 무결성, 서버 인증의 목적을 이해한다.",
+  "outcome": "인증서 검증이 실패하는 대표 원인을 설명한다."
+}

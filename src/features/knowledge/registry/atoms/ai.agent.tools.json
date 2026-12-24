@@ -1,0 +1,20 @@
+{
+  "id": "ai.agent.tools",
+  "title": "AI Agent 도구 호출",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "AI Agent",
+    "tool calling"
+  ],
+  "requires": [
+    "ai.llm.api"
+  ],
+  "source": {
+    "slug": "agent-tool-design",
+    "href": "/posts/agent-tool-design"
+  },
+  "summary": "도구 스키마·권한·실패 처리 범위를 정한다.",
+  "outcome": "실행 권한을 최소화한 업무 도구 호출 흐름을 설계한다."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "http.cache.validation",
+  "title": "HTTP 캐시 검증",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "programming/network/http",
+  "aliases": [
+    "HTTP",
+    "cache",
+    "CDN",
+    "ETag",
+    "캐싱"
+  ],
+  "requires": [],
+  "source": {
+    "slug": "http-caching-cdn",
+    "href": "/posts/http-caching-cdn"
+  },
+  "summary": "캐시 신선도 판단과 조건부 요청을 구분한다.",
+  "outcome": "Cache-Control과 ETag를 이용해 재요청의 네트워크 동작을 설명한다."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "web.html.semantics",
+  "title": "시맨틱 HTML과 접근 가능한 구조",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "HTML",
+    "시맨틱 마크업"
+  ],
+  "requires": [],
+  "source": {
+    "slug": "html-semantics",
+    "href": "/posts/html-semantics"
+  },
+  "summary": "문서 구조와 의미를 표현하는 요소를 구별한다.",
+  "outcome": "폼과 탐색 영역을 적절한 시맨틱 요소로 구성한다."
+}

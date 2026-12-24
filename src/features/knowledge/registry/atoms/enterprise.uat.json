@@ -1,0 +1,20 @@
+{
+  "id": "enterprise.uat",
+  "title": "통합·사용자 수용 테스트",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "SIT",
+    "UAT",
+    "PL",
+    "QA"
+  ],
+  "requires": [],
+  "source": {
+    "slug": "sit-uat-testing",
+    "href": "/posts/sit-uat-testing"
+  },
+  "summary": "통합 시스템 검증과 사용자 수용 기준을 구분한다.",
+  "outcome": "요구사항별 검수 기준과 실패 시 대응을 설계한다."
+}

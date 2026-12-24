@@ -1,0 +1,21 @@
+{
+  "id": "fe.architecture",
+  "title": "프론트엔드 시스템 설계",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "Frontend Architecture",
+    "System Design"
+  ],
+  "requires": [
+    "react.render.commit",
+    "http.cache.validation"
+  ],
+  "source": {
+    "slug": "frontend-system-design-interview",
+    "href": "/posts/frontend-system-design-interview"
+  },
+  "summary": "기능 경계와 상태·데이터 흐름을 요구사항에 맞게 분리한다.",
+  "outcome": "설계 다이어그램과 장애·성능 trade-off를 설명한다."
+}

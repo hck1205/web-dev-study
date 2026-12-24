@@ -1,0 +1,21 @@
+{
+  "id": "fe.mfe.boundary",
+  "title": "마이크로 프론트엔드 경계",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "MFE",
+    "micro frontend",
+    "module federation"
+  ],
+  "requires": [
+    "fe.architecture"
+  ],
+  "source": {
+    "slug": "micro-frontends",
+    "href": "/posts/micro-frontends"
+  },
+  "summary": "팀별 배포와 런타임 결합의 비용을 구분한다.",
+  "outcome": "모노레포와 독립 배포의 선택 근거를 작성한다."
+}

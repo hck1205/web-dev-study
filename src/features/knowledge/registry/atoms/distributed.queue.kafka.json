@@ -1,0 +1,21 @@
+{
+  "id": "distributed.queue.kafka",
+  "title": "Kafka 이벤트 처리",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "Kafka",
+    "event-driven",
+    "queue"
+  ],
+  "requires": [
+    "data.pipeline"
+  ],
+  "source": {
+    "slug": "kafka-basics",
+    "href": "/posts/kafka-basics"
+  },
+  "summary": "토픽·파티션·소비자 그룹의 관계를 이해한다.",
+  "outcome": "재처리와 순서 보장 범위를 설명한다."
+}

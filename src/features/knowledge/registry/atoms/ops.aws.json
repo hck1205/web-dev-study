@@ -1,0 +1,20 @@
+{
+  "id": "ops.aws",
+  "title": "AWS 서비스 선택",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "AWS",
+    "cloud"
+  ],
+  "requires": [
+    "ops.container"
+  ],
+  "source": {
+    "slug": "aws-core-services-map",
+    "href": "/posts/aws-core-services-map"
+  },
+  "summary": "대표 클라우드 서비스의 책임 경계를 구분한다.",
+  "outcome": "웹 서비스 구조에서 저장소·실행·관측 서비스를 선택한다."
+}

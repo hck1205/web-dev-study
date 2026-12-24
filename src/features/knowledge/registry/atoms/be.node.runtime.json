@@ -1,0 +1,20 @@
+{
+  "id": "be.node.runtime",
+  "title": "Node.js 런타임과 비동기 I/O",
+  "status": "reviewed",
+  "kind": "concept",
+  "topic": "recruiting-core",
+  "aliases": [
+    "Node.js",
+    "BFF"
+  ],
+  "requires": [
+    "js.event-loop"
+  ],
+  "source": {
+    "slug": "nodejs-server-runtime",
+    "href": "/posts/nodejs-server-runtime"
+  },
+  "summary": "이벤트 기반 서버의 I/O와 CPU 병목을 구분한다.",
+  "outcome": "간단한 API의 타임아웃과 예외 처리를 구현한다."
+}
