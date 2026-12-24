@@ -25,3 +25,7 @@ Run `pnpm private-study:test` for mock OAuth/DB authorization tests. Live Neon i
 ## 운영 상태 확인
 
 `GET /api/private-study?action=status`는 인증 설정이 정상일 때 HTTP 200과 `configured: true`를 반환한다. 비로그인에서는 `authenticated: false`가 정상이다. `databaseConfigured`는 연결 문자열 등록 여부만 표시하며 DB 접속 성공을 뜻하지 않는다. OAuth는 Neon 연결과 독립적으로 동작하며 DB 미설정 시 개인 스냅샷 API만 503으로 응답한다. HTTP 500 FUNCTION_INVOCATION_FAILED는 Vercel Runtime Logs를 확인한다.
+
+## Vercel 런타임 모듈 형식
+
+Vercel에서 CommonJS로 해석되는 .js에 ESM import가 남으면 함수가 시작도 못 하고 500을 반환한다. 진입점은 `api/private-study.mjs`, 원본은 `server/vercel-entry.ts`이다. Vite SSR이 서버 코드를 `server/runtime/*.mjs`로 미리 변환한다. 서버 수정 후 `pnpm private-study:bundle` 실행 및 생성 파일 커밋이 필요하다. 배포 빌드는 생성 파일 일치 여부를 검사한다. `pnpm private-study:runtime:test`는 실제 배포 진입점을 암묵적 ESM 감지 없이 실행해 검증한다. 콘텐츠용 CommonJS 스크립트와 Vite SPA 설정은 유지한다.
