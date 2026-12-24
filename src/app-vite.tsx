@@ -16,6 +16,7 @@ const NAV_ITEMS = [
   { id: "study", label: "학습", href: "/study", children: [{ id: "today-study", label: "오늘 할 일", href: "/study" }, { id: "advanced-study", label: "심화 학습", href: "/advanced-study" }] },
   { id: "roadmap", label: "로드맵", href: "/roadmap", children: [{ id: "knowledge", label: "지식 기반 로드맵", href: "/knowledge" }, ...COURSE_NAV] },
   { id: "recruiting", label: "채용", href: "/recruiting", children: RECRUITING_NAV },
+  { id: "algorithm-lab", label: "알고리즘 테스트", href: "/algorithm-lab", children: [{ id: "algorithm-lab-all", label: "문제 연습 · 모의 테스트", href: "/algorithm-lab" }, { id: "algorithm-lab-scratch", label: "자유 코드 실행", href: "/algorithm-lab/scratch" }] },
   { id: "quiz", label: "퀴즈", href: "/quiz" },
   { id: "bookmarks", label: "즐겨찾기", href: "/bookmarks" },
 ];

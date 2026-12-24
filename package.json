@@ -4,8 +4,8 @@
   "private": true,
   "packageManager": "pnpm@10.28.0",
   "scripts": {
-    "dev": "node scripts/content-index.cjs && node scripts/knowledge-index.cjs && node scripts/compile-content.mjs && vite",
-    "build": "node scripts/content-index.cjs && node scripts/knowledge-index.cjs && node scripts/compile-content.mjs && tsc --noEmit && vite build && node scripts/static-pages.mjs",
+    "dev": "node scripts/content-index.cjs && node scripts/knowledge-index.cjs && node scripts/compile-content.mjs && node scripts/algorithm-index.mjs && vite",
+    "build": "node scripts/content-index.cjs && node scripts/knowledge-index.cjs && node scripts/compile-content.mjs && node scripts/algorithm-index.mjs && tsc --noEmit && vite build && node scripts/static-pages.mjs",
     "content:index": "node scripts/content-index.cjs",
     "start": "vite preview",
     "typecheck": "node scripts/knowledge-index.cjs && tsc --noEmit",
@@ -13,7 +13,9 @@
     "knowledge:test": "node --test scripts/knowledge.test.mjs",
     "content:compile": "node scripts/compile-content.mjs",
     "build:bundle": "vite build",
-    "test:static": "node --test scripts/static-build.test.mjs"
+    "test:static": "node --test scripts/static-build.test.mjs",
+    "algorithm:index": "node scripts/algorithm-index.mjs",
+    "algorithm:test": "node --test scripts/algorithm.test.mjs"
   },
   "dependencies": {
     "@codemirror/lang-javascript": "^6.2.5",

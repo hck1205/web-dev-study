@@ -41,6 +41,7 @@ export function JobRoadmap({ job }: { job: RecruitingJob }) {
       </Item>)}
       <Small role="status">{s.message}</Small>
       <Link href="/knowledge">지식 기반 로드맵 편집기 (회사·포지션 선택)</Link>
+      <Link href="/algorithm-lab">알고리즘 코딩 테스트 연습 (공통 추천)</Link>
     </Panel>
   </Container>;
 }
